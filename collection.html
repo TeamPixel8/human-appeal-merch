@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Collection 001 — Human Appeal Shop</title>
+  <meta name="description" content="Collection 001: eight pieces across Pakistan, Lebanon, Palestine and Sudan — each rooted in that country's heritage." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="collection">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+
+    <section class="page-hero">
+      <div class="container">
+        <p class="kicker" data-reveal>The Launch Collection</p>
+        <h1 class="h-display" data-reveal data-reveal-delay="80">Collection 001<br/><em style="font-style:italic;">Roots</em></h1>
+        <p class="lede" data-reveal data-reveal-delay="160">Four countries. Eight pieces. Each one begins the same way — with a place, a craft, and a story someone carried across a border. This is not a collection about need. It is a collection about pride.</p>
+      </div>
+    </section>
+
+    <section style="padding-bottom:4rem;">
+      <div class="container" data-reveal>
+        <div class="ph r-hero"><span class="ph__label"><strong>Collection hero</strong>Editorial group shot — all eight pieces, studio, warm light</span></div>
+      </div>
+    </section>
+
+    <div class="container" id="chapters"><!-- rendered below --></div>
+
+    <!-- closing -->
+    <section class="closing">
+      <div class="container">
+        <p class="arabic arabic--accent" lang="ar" data-reveal>الأصل لا يُنسى</p>
+        <h2 class="h-1 closing__title" data-reveal data-reveal-delay="100">Roots are not <em>forgotten.</em></h2>
+        <p data-reveal data-reveal-delay="180">Collection 002 is already being drawn. Join the list and you'll see it first.</p>
+        <a class="btn btn--gold" href="shop.html" data-reveal data-reveal-delay="260">Shop Collection 001</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    const CHAPTER_COPY = {
+      pakistan: "The Karakoram doesn't announce itself — it simply stands. These pieces borrow that posture: the unbroken line of K2 and the Hunza valley, the joy of highway truck art, coordinates of cities that raised us stitched down the sleeve.",
+      lebanon: "The cedar on Lebanon's flag has watched three thousand years of arrivals and departures. These pieces are for everyone who left through Beirut's airport with a suitcase full of za'atar and a promise to come back.",
+      palestine: "Tatreez is inheritance you can wear. Every stitch pattern belongs to a village; every village belongs to someone's grandmother. These pieces carry those patterns forward — openly, beautifully, and with their names attached.",
+      sudan: "Sudan holds more pyramids than Egypt and more patience than any nation should need. Gold line-art, Nubian geometry, and the meeting of two Niles — heritage older than the maps that keep redrawing it.",
+    };
+    document.getElementById("chapters").innerHTML = Object.entries(COUNTRIES).map(([key, c], i) => {
+      const items = PRODUCTS.filter(p => p.country === key && !/Keffiyeh|Scarf|Tumbler/.test(p.type));
+      return `
+      <section class="chapter" id="${key}">
+        <p class="chapter__index" data-reveal>Chapter ${String(i + 1).padStart(2, "0")} — of 04</p>
+        <div class="chapter__grid">
+          <div data-reveal data-reveal-delay="80">
+            <h2 class="h-1">${c.name}</h2>
+            <p class="arabic arabic--accent" lang="ar" style="margin-top:.5rem;">${c.arabic}</p>
+            <p class="lede" style="margin-top:1.25rem; font-size:1rem;">${CHAPTER_COPY[key]}</p>
+            <div class="chapter__palette" aria-label="${c.name} colour story">
+              ${c.palette.map(hex => `<span style="background:${hex}" title="${hex}"></span>`).join("")}
+            </div>
+            <a class="btn" href="shop.html?country=${key}" style="margin-top:2rem;">Shop ${c.name}</a>
+          </div>
+          <div class="chapter__products">
+            ${items.map((p, j) => HA_UI.productCard(p, j * 90)).join("")}
+          </div>
+        </div>
+      </section>`;
+    }).join("");
+    HA_REVEAL(document);
+  </script>
+</body>
+</html>

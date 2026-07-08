@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Donate — Human Appeal Shop</title>
+  <meta name="description" content="Give directly to Human Appeal's active relief campaigns in Pakistan, Lebanon, Palestine and Sudan." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="donate">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+
+    <section class="page-hero">
+      <div class="container">
+        <p class="kicker" data-reveal>Give Directly</p>
+        <h1 class="h-display" data-reveal data-reveal-delay="80">The shortest distance<br/>between <em style="font-style:italic;">you and them.</em></h1>
+        <p class="lede" data-reveal data-reveal-delay="160">The Shop gives with every order — but when you want your giving to move faster, this is the door. Four active appeals, one trusted delivery network on the ground.</p>
+        <div style="margin-top:2.25rem;" data-reveal data-reveal-delay="240">
+          <a class="btn btn--gold" href="#appeals">See Active Appeals</a>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-bottom:5rem;">
+      <div class="container" data-reveal>
+        <div class="ph r-hero"><span class="ph__label"><strong>Image</strong>Field documentary — aid distribution, dignity-first framing (no poverty-porn imagery)</span></div>
+      </div>
+    </section>
+
+    <section class="section--tight" id="appeals">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="kicker">Active Appeals</p>
+          <h2 class="h-1" style="margin-top:1rem;">Where the need is now</h2>
+          <p class="lede" style="margin-top:1.25rem;">Campaign details below are placeholders — [CONFIRM: live appeal copy, targets and progress from Human Appeal campaigns team].</p>
+        </div>
+        <div class="campaign-grid" id="campaign-grid"></div>
+        <div class="shopify-slot" style="margin-top:2rem;"><strong>[Integration: donation platform]</strong>
+          Donate CTAs link out to Human Appeal's main donation flow (or embedded checkout via donation app) — confirm destination URLs and whether Zakat/Sadaqah designation is needed at this step.</div>
+      </div>
+    </section>
+
+    <section class="section section--dark">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="kicker">Your Giving, Accounted For</p>
+          <h2 class="h-2" style="margin-top:1rem;">Trust is the fabric everything else is cut from</h2>
+        </div>
+        <div class="stat-row" data-reveal>
+          <div><strong>100%</strong><span>Zakat policy — every zakat coin reaches the eligible</span></div>
+          <div><strong>4</strong><span>country programmes tied to Collection 001</span></div>
+          <div><strong>12+</strong><span>field offices coordinating delivery</span></div>
+          <div><strong>Audited</strong><span>annually, published openly [CONFIRM: report link]</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" style="background:var(--bone); color:var(--ink); padding-block:6rem;">
+      <div class="container">
+        <p class="arabic arabic--accent" lang="ar" data-reveal>الصدقة تطفئ الخطيئة كما يطفئ الماء النار</p>
+        <h2 class="h-2" style="margin-top:1.25rem;" data-reveal data-reveal-delay="100">“Charity extinguishes sin as water extinguishes fire.”</h2>
+        <p class="muted" style="max-width:36rem; margin:1.25rem auto 0;" data-reveal data-reveal-delay="180">Or begin with a piece from the collection — beauty on your back, relief on the ground.</p>
+        <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-top:2.25rem;" data-reveal data-reveal-delay="260">
+          <a class="btn btn--gold" href="#" title="[CONFIRM: donation platform URL]">Donate Now</a>
+          <a class="btn" href="shop.html">Shop Instead</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    const APPEALS = {
+      pakistan: { title: "Pakistan Flood Recovery", copy: "Clean water, rebuilt homes and restored schools across Sindh and Balochistan — recovery that outlasts the news cycle." },
+      lebanon: { title: "Lebanon Family Relief", copy: "Hot meals, food parcels and winter essentials for families navigating an economy in freefall." },
+      palestine: { title: "Palestine Emergency Appeal", copy: "Emergency medical aid, orphan sponsorship and field clinic supplies in Gaza and the West Bank." },
+      sudan: { title: "Sudan Crisis Response", copy: "Shelter, food and mobile medical care for families displaced along the Nile corridor." },
+    };
+    document.getElementById("campaign-grid").innerHTML = Object.entries(APPEALS).map(([key, a], i) => {
+      const c = COUNTRIES[key];
+      return `
+      <article class="campaign-card" data-reveal data-reveal-delay="${i * 90}">
+        <span class="campaign-card__accent" style="background:${c.accent}"></span>
+        <div class="ph r-wide"><span class="ph__label"><strong>Image</strong>${c.name} appeal — field photography</span></div>
+        <div class="campaign-card__body">
+          <p class="kicker kicker--bare" style="color:${c.accent}">${c.name} · <span class="arabic" lang="ar">${c.arabic}</span></p>
+          <h3 class="h-3">${a.title}</h3>
+          <p class="muted small">${a.copy}</p>
+          <a class="btn" href="#" title="[CONFIRM: appeal URL]">Give to ${c.name}</a>
+        </div>
+      </article>`;
+    }).join("");
+    HA_REVEAL(document);
+  </script>
+</body>
+</html>

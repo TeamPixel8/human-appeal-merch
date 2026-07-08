@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Journal — Human Appeal Shop</title>
+  <meta name="description" content="Stories from the four countries — craft, heritage, faith and the people carrying them forward." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="blog">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-hero page-hero--rule">
+      <div class="container">
+        <p class="kicker" data-reveal>The Journal</p>
+        <h1 class="h-display" data-reveal data-reveal-delay="80">Stories worth<br/><em style="font-style:italic;">the thread.</em></h1>
+        <p class="lede" data-reveal data-reveal-delay="160">Craft, heritage, faith — and the people carrying all three forward. <span class="muted">[SHOPIFY: blog articles render from the blog object]</span></p>
+      </div>
+    </section>
+
+    <!-- featured post -->
+    <section class="section--tight">
+      <div class="container feature-split">
+        <a href="blog-post.html" data-reveal>
+          <div class="ph r-landscape"><span class="ph__label"><strong>Image</strong>Feature — tatreez artisan hands at the loom, Ramallah</span></div>
+        </a>
+        <div data-reveal data-reveal-delay="120">
+          <p class="blog-card__cat">Craft · Palestine</p>
+          <h2 class="h-2" style="margin-top:.75rem;"><a href="blog-post.html">Tatreez: the language mothers stitched when nothing else could be carried</a></h2>
+          <p class="muted" style="margin-top:1rem;">Before it was a sleeve border on a hoodie, tatreez was a map, a dowry, a diary and a passport — all sewn in cross-stitch. The story behind our most-asked-about detail.</p>
+          <p class="blog-card__date">June 28, 2026 · 7 min read</p>
+          <a class="btn" href="blog-post.html" style="margin-top:1.5rem;">Read the Story</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--tight" style="padding-bottom:6rem;">
+      <div class="container">
+        <div class="blog-grid" id="blog-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    const POSTS = [
+      { cat: "Heritage · Sudan", title: "Two hundred pyramids nobody told you about", excerpt: "Meroë's steep-sided silhouettes predate most of what your textbook showed you. A short history of the kingdom of Kush.", date: "June 20, 2026", img: "Meroë pyramids at dawn — travel documentary" },
+      { cat: "Craft · Pakistan", title: "The moving art gallery: inside Pakistan's truck art tradition", excerpt: "Why drivers spend a year's wages painting their trucks — and what the peacocks, poetry and portraits actually mean.", date: "June 12, 2026", img: "Decorated truck detail — Karachi workshop" },
+      { cat: "Faith", title: "Sabr, engraved: on patience as a daily practice", excerpt: "One word on a tumbler. Fourteen centuries of meaning. A short reflection on the discipline of waiting well.", date: "June 5, 2026", img: "Morning light — tea, tumbler, window" },
+      { cat: "Heritage · Lebanon", title: "The alphabet started here: Phoenician traces in modern Beirut", excerpt: "The symbols on our Vintage Beirut tee come from the world's first alphabet — traded port to port from this coast.", date: "May 29, 2026", img: "Beirut coastline — archival tone" },
+      { cat: "Community", title: "How Collection 001 was designed — with the diaspora, not for it", excerpt: "Design calls with students in Toronto, aunties in Bradford and artists in Amman. What we changed because of them.", date: "May 21, 2026", img: "Moodboard wall — design studio" },
+      { cat: "Impact", title: "Where your order went: Q2 giving report", excerpt: "Wells restored, meals served, kits delivered. The quarter in numbers — [CONFIRM: live figures from programmes team].", date: "May 14, 2026", img: "Field team distributing supplies" },
+    ];
+    document.getElementById("blog-grid").innerHTML = POSTS.map((p, i) => `
+      <a class="blog-card" href="blog-post.html" data-reveal data-reveal-delay="${(i % 3) * 80}">
+        <div class="ph r-landscape"><span class="ph__label"><strong>Image</strong>${p.img}</span></div>
+        <div class="blog-card__body">
+          <p class="blog-card__cat">${p.cat}</p>
+          <h3 class="blog-card__title">${p.title}</h3>
+          <p class="blog-card__excerpt">${p.excerpt}</p>
+          <p class="blog-card__date">${p.date}</p>
+        </div>
+      </a>`).join("");
+    HA_REVEAL(document);
+  </script>
+</body>
+</html>

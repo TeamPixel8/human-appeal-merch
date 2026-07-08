@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shop — Human Appeal Shop</title>
+  <meta name="description" content="Shop Collection 001 — faith-forward streetwear from Pakistan, Lebanon, Palestine and Sudan." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="shop">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+
+    <section class="page-hero page-hero--rule">
+      <div class="container">
+        <p class="kicker" data-reveal>Collection 001</p>
+        <h1 class="h-display" data-reveal data-reveal-delay="80">The Shop</h1>
+        <p class="lede" data-reveal data-reveal-delay="160">Eight styles across four countries — plus the pieces that finish the fit. Filter by homeland, or wear them all.</p>
+      </div>
+    </section>
+
+    <section class="section--tight" style="padding-top:2rem;">
+      <div class="container">
+        <!-- [SHOPIFY: collection filtering — Dawn faceted filters / collection.products] -->
+        <div class="filterbar" data-reveal>
+          <div class="filterbar__group" role="group" aria-label="Filter by country">
+            <button class="chip" data-filter="all" aria-pressed="true">All</button>
+            <button class="chip" data-filter="pakistan" aria-pressed="false">Pakistan</button>
+            <button class="chip" data-filter="lebanon" aria-pressed="false">Lebanon</button>
+            <button class="chip" data-filter="palestine" aria-pressed="false">Palestine</button>
+            <button class="chip" data-filter="sudan" aria-pressed="false">Sudan</button>
+          </div>
+          <p class="filterbar__count" id="grid-count" aria-live="polite"></p>
+        </div>
+        <div class="product-grid" id="shop-grid"></div>
+      </div>
+    </section>
+
+    <!-- credibility row -->
+    <section class="truststrip" aria-label="Why shop with us" style="margin-top:4rem;">
+      <div class="truststrip__grid">
+        <div class="truststrip__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 6h11v10h-11zM13.5 9.5H18l3 3.5v3h-7.5"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span>Free shipping over $100</span></div>
+        <div class="truststrip__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9h11a5 5 0 0 1 0 10H8"/><path d="M8 5 4 9l4 4"/></svg><span>30-day easy returns</span></div>
+        <div class="truststrip__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.4-9.2-8.6C1.2 9.2 3 6 6.2 6c2 0 3.3 1 4.1 2.2L12 10l1.7-1.8C14.5 7 15.8 6 17.8 6 21 6 22.8 9.2 21.2 12.4 19 16.6 12 21 12 21Z"/></svg><span>Ethically made, always</span></div>
+      </div>
+    </section>
+
+    <!-- gift card cross-link -->
+    <section class="section section--tight">
+      <div class="container feature-split">
+        <div data-reveal>
+          <div class="ph r-landscape"><span class="ph__label"><strong>Image</strong>Gift card — flat lay with kraft envelope</span></div>
+        </div>
+        <div data-reveal data-reveal-delay="120">
+          <p class="kicker">Give the Story</p>
+          <h2 class="h-2" style="margin-top:1rem;">A gift card, for when you can't pick their country for them</h2>
+          <p class="muted" style="margin-top:1rem;">Digital delivery, no expiry, and it still gives back the same way every piece does.</p>
+          <a class="btn" href="gift-card.html" style="margin-top:1.5rem;">Shop Gift Cards</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    const grid = document.getElementById("shop-grid");
+    const countEl = document.getElementById("grid-count");
+    const chips = document.querySelectorAll(".chip[data-filter]");
+
+    function render(filter) {
+      const list = PRODUCTS.filter(p => filter === "all" || p.country === filter || p.country === "all");
+      grid.innerHTML = list.map((p, i) => HA_UI.productCard(p, (i % 4) * 60)).join("");
+      countEl.textContent = list.length + (list.length === 1 ? " piece" : " pieces");
+      // filtered results appear immediately; reveal animation only on first paint
+      grid.querySelectorAll("[data-reveal]").forEach(el => el.classList.add("is-revealed"));
+    }
+
+    chips.forEach(chip => chip.addEventListener("click", () => {
+      chips.forEach(c => c.setAttribute("aria-pressed", "false"));
+      chip.setAttribute("aria-pressed", "true");
+      render(chip.dataset.filter);
+      const url = new URL(location);
+      chip.dataset.filter === "all" ? url.searchParams.delete("country") : url.searchParams.set("country", chip.dataset.filter);
+      history.replaceState(null, "", url);
+    }));
+
+    // deep-link support: shop.html?country=palestine
+    const initial = new URLSearchParams(location.search).get("country") || "all";
+    const initialChip = document.querySelector(`.chip[data-filter="${initial}"]`) || chips[0];
+    chips.forEach(c => c.setAttribute("aria-pressed", "false"));
+    initialChip.setAttribute("aria-pressed", "true");
+    render(initialChip.dataset.filter);
+  </script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+/* ==========================================================================
+   HUMAN APPEAL SHOP — WIREFRAME MODE
+   Grayscale schematic skin over the same markup. Inherits all layout from
+   style.css, then strips brand styling: no color, no display fonts, no motion.
+   Toggle: bottom-left button, or ?wireframe=1 / ?wireframe=0 in the URL.
+   ========================================================================== */
+
+@import url('style.css');
+
+:root{
+  /* palette → grayscale */
+  --bone:      #FFFFFF;
+  --bone-2:    #F4F4F4;
+  --sand:      #EAEAEA;
+  --stone:     #DCDCDC;
+  --line:      #C9C9C9;
+  --line-soft: #E2E2E2;
+
+  --ink:       #111111;
+  --ink-2:     #444444;
+  --ink-3:     #7A7A7A;
+
+  --gold:      #111111;
+  --gold-soft: #555555;
+  --olive:     #555555;
+  --clay:      #555555;
+
+  --night:     #EAEAEA;   /* dark editorial sections become light gray bands */
+  --night-2:   #DCDCDC;
+  --cream:     #111111;
+  --cream-2:   #555555;
+
+  --c-pakistan:  #999999;
+  --c-lebanon:   #999999;
+  --c-palestine: #999999;
+  --c-sudan:     #999999;
+
+  --danger:  #111111;
+  --success: #444444;
+
+  /* type → single neutral sans, wireframe style */
+  --serif:  -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --sans:   -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --coll:   -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --arabic: "Geeza Pro", serif;
+
+  /* motion off */
+  --dur-fast: 0ms; --dur-med: 0ms; --dur-slow: 0ms;
+}
+
+/* ---- no motion, everything visible immediately ---- */
+*,*::before,*::after{ transition:none !important; animation:none !important; }
+[data-reveal]{ opacity:1 !important; transform:none !important; }
+
+/* ---- wireframe type: tighter, plainer ---- */
+.h-display,.h-1,.h-2,.h-3,
+.product-card__title,.blog-card__title,.country-card__name,
+.pdp__title,.sticky-atc__title,.review-card__text,.article blockquote,
+.impact__stat strong,.stat-row strong{
+  font-weight:600; letter-spacing:-.01em; font-style:normal;
+}
+.h-display{ font-size:clamp(2rem,4.5vw,3.25rem); }
+.h-1{ font-size:clamp(1.6rem,3vw,2.4rem); }
+.h-2{ font-size:clamp(1.35rem,2.4vw,1.85rem); }
+em, i{ font-style:normal !important; }
+.brand__sub{ font-style:normal; }
+.kicker::before{ background:#111; }
+
+/* ---- image placeholders: flat gray blocks, like the reference ---- */
+.ph, .ph--dark{
+  background:#D6D6D6; border:0;
+}
+.ph::before, .ph--dark::before{ display:none; }
+.ph__label, .ph--dark .ph__label{
+  color:#8F8F8F; font-weight:400; letter-spacing:.06em; line-height:1.5;
+}
+.ph__label strong, .ph--dark .ph__label strong{ color:#6E6E6E; }
+
+/* ---- announcement bar stays solid black (reference) ---- */
+.announcement{ background:#111; color:#fff; }
+.announcement__item .arabic{ color:#bbb; }
+
+/* ---- header ---- */
+.site-header{ background:#fff; backdrop-filter:none; border-bottom:1px solid var(--line); }
+.site-header.is-scrolled{ box-shadow:none; }
+.brand__arabic{ color:#555; }
+.site-header__nav a.nav--donate{ color:#111; }
+.cart-count{ background:#111; color:#fff; }
+
+/* ---- hero: gray media block, black text ---- */
+.hero{ background:#D6D6D6; color:#111; }
+.hero__scrim{ display:none; }
+.hero__arabic{ color:#555; }
+.hero .kicker{ color:#111 !important; }
+.hero__title{ color:#111; }
+.hero__title em{ color:#111; }
+.hero__sub{ color:#444; }
+.hero__meta{ border-top-color:#AFAFAF; color:#555; }
+.hero .btn--gold{ background:#111; border-color:#111; color:#fff; }
+.hero .btn--ghost-light{ border-color:#111; color:#111; }
+.hero .btn--ghost-light:hover{ background:#111; color:#fff; }
+
+/* ---- buttons: black / outlined only ---- */
+.btn--gold{ background:#111; border-color:#111; color:#fff; }
+.btn--gold:hover{ background:#333; border-color:#333; }
+.btn--ghost-light{ border-color:#111; color:#111; }
+.btn--ghost-light:hover{ background:#111; color:#fff; }
+
+/* ---- sections: light gray bands instead of dark cinema ---- */
+.section--dark{ background:#EAEAEA; color:#111; }
+.section--dark .lede,.section--dark .muted{ color:#444; }
+.section--dark .kicker{ color:#111; }
+.section--dark .kicker::before{ background:#111; }
+.section--dark .stat-row{ background:#C9C9C9; border-color:#C9C9C9; }
+.section--dark .stat-row > div{ background:#F4F4F4; }
+.section--dark .stat-row span{ color:#444; }
+.section--dark .newsletter__form input[type="email"]{ border-color:#999; color:#111; }
+.closing{ background:#EAEAEA; color:#111; }
+.closing__title, .closing__title em{ color:#111; }
+.closing p{ color:#444; }
+.closing .arabic--accent{ color:#555; }
+.truststrip{ background:#F4F4F4; }
+.truststrip__item{ background:#F4F4F4; }
+
+/* ---- cards get simple outlines (reference look) ---- */
+.product-card__media,.country-card .ph,.blog-card .ph,
+.campaign-card .ph,.feature-split .ph{ outline:1px solid #C9C9C9; outline-offset:-1px; }
+.product-card__tag{ background:#555 !important; color:#fff; }
+.country-card__accent,.campaign-card__accent{ background:#999 !important; }
+.chapter__palette span{ filter:grayscale(1); }
+
+/* ---- accents flatten to ink ---- */
+.arabic--accent, .site-footer__arabic, .pdp__arabic, .article .article-arabic{ color:#555; }
+.blog-card__cat, .country-card__cta, .product-card__country{ color:#555 !important; }
+.text-link:hover{ color:#555; }
+.rating__stars{ color:#111; }
+
+/* ---- footer: light gray band, black text ---- */
+.site-footer{ background:#EAEAEA; color:#444; }
+.site-footer h4{ color:#111; }
+.site-footer .brand__sub{ color:#555; }
+.site-footer__bottom{ border-top-color:#C9C9C9; }
+.site-footer__news input[type="email"]{ border-color:#999; color:#111; }
+.site-footer__news input::placeholder{ color:#888; }
+.site-footer__social a{ color:#444; }
+.site-footer .btn--ghost-light{ border-color:#111; color:#111; }
+
+/* ---- shopify slots: quiet gray annotation boxes ---- */
+.shopify-slot{
+  border:1px dashed #AFAFAF; background:#F7F7F7; color:#666;
+}
+.shopify-slot strong{ color:#444; }
+
+/* ---- misc chrome ---- */
+.chat-fab{ background:#111; color:#fff; box-shadow:none; }
+.chat-pop{ box-shadow:none; }
+.sticky-atc{ background:#fff; backdrop-filter:none; }
+.impact{ background:#F4F4F4; }
+.newsletter__success{ border-color:#444; color:#444; }
+:focus-visible{ outline-color:#111; }
+::selection{ background:#DCDCDC; }

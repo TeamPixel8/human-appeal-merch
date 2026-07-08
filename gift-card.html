@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gift Cards — Human Appeal Shop</title>
+  <meta name="description" content="Human Appeal Shop digital gift cards — no expiry, delivered instantly, giving back the same way every piece does." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="gift-card">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="kicker" data-reveal>Gift Cards</p>
+        <h1 class="h-display" data-reveal data-reveal-delay="80">Give the story.<br/><em style="font-style:italic;">Let them pick the country.</em></h1>
+        <p class="lede" data-reveal data-reveal-delay="160">Digital delivery, no expiry, and every redemption still funds relief on the ground.</p>
+      </div>
+    </section>
+
+    <section class="section--tight" style="padding-bottom:6rem;">
+      <div class="container feature-split" style="align-items:start;">
+        <div data-reveal>
+          <div class="ph r-landscape"><span class="ph__label"><strong>Image</strong>Gift card art — Arabic calligraphy motif, gold on bone</span></div>
+        </div>
+        <div data-reveal data-reveal-delay="120">
+          <h2 class="h-2">Human Appeal Shop Gift Card</h2>
+          <p class="muted" style="margin-top:1rem;">Delivered by email with a redemption code. Works across the entire collection — apparel, keffiyehs, accessories.</p>
+
+          <div class="opt-label" style="margin-top:2rem;"><span>Amount</span></div>
+          <div class="size-row" role="group" aria-label="Select amount">
+            <button type="button" class="size-btn" aria-pressed="false">$25</button>
+            <button type="button" class="size-btn" aria-pressed="true">$50</button>
+            <button type="button" class="size-btn" aria-pressed="false">$100</button>
+            <button type="button" class="size-btn" aria-pressed="false">$150</button>
+            <button type="button" class="size-btn" aria-pressed="false">$200</button>
+          </div>
+
+          <div class="buy-row"><button class="btn btn--solid btn--wide" type="button">Add to Cart</button></div>
+          <div class="shopify-slot" style="margin-top:1rem;"><strong>[Shopify: native gift card product]</strong>
+            Uses Shopify's built-in gift card product type — denominations as variants, automatic code generation, email delivery, and balance redemption at checkout. No custom logic needed.</div>
+
+          <div class="trust-badges" style="margin-top:1.5rem;">
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 11h16v10H4zM2.8 7.5h18.4V11H2.8zM12 7.5V21"/><path d="M12 7.5C12 5 10.5 3 8.5 3S6 5.7 8 7c1.2.8 4 .5 4 .5ZM12 7.5C12 5 13.5 3 15.5 3S18 5.7 16 7c-1.2.8-4 .5-4 .5Z"/></svg>Instant email delivery</div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Never expires</div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.4-9.2-8.6C1.2 9.2 3 6 6.2 6c2 0 3.3 1 4.1 2.2L12 10l1.7-1.8C14.5 7 15.8 6 17.8 6 21 6 22.8 9.2 21.2 12.4 19 16.6 12 21 12 21Z"/></svg>Still gives back</div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4.5"/></svg>Secure checkout</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.querySelectorAll(".size-btn").forEach(btn => btn.addEventListener("click", () => {
+      document.querySelectorAll(".size-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+      btn.setAttribute("aria-pressed", "true");
+    }));
+  </script>
+</body>
+</html>

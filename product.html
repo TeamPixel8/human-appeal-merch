@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Product — Human Appeal Shop</title>
+  <meta name="description" content="Faith-forward streetwear rooted in heritage. Every piece funds relief in the country it honours." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="product">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <div class="pdp">
+      <div class="container">
+        <nav class="pdp__breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a><span>/</span>
+          <a href="shop.html">Shop</a><span>/</span>
+          <a href="#" id="bc-country">Country</a><span>/</span>
+          <span id="bc-title" aria-current="page">Product</span>
+        </nav>
+
+        <div class="pdp__layout">
+          <!-- gallery -->
+          <div class="pdp__gallery" id="pdp-gallery">
+            <!-- [SHOPIFY: product media gallery — product.media with zoom] -->
+          </div>
+
+          <!-- buy box -->
+          <div class="pdp__info">
+            <p class="pdp__country" id="pdp-country"></p>
+            <h1 class="pdp__title" id="pdp-title"></h1>
+            <p class="pdp__arabic" lang="ar" id="pdp-arabic"></p>
+            <p class="small muted" id="pdp-arabic-meaning" style="margin-top:.2rem;"></p>
+            <div class="pdp__rating" id="pdp-rating"></div>
+            <p class="pdp__price" id="pdp-price"></p>
+
+            <div class="pdp__story" id="pdp-story"></div>
+
+            <!-- [SHOPIFY: variant selector — product.options / variant picker block] -->
+            <div class="opt-label"><span>Size — <span id="size-selected">select</span></span><a href="#size-guide">Size guide</a></div>
+            <div class="size-row" id="size-row" role="group" aria-label="Select size"></div>
+
+            <div class="opt-label"><span>Quantity</span></div>
+            <div class="qty">
+              <button type="button" id="qty-minus" aria-label="Decrease quantity">−</button>
+              <input type="number" id="qty-input" value="1" min="1" max="9" inputmode="numeric" aria-label="Quantity" />
+              <button type="button" id="qty-plus" aria-label="Increase quantity">+</button>
+            </div>
+
+            <div class="buy-row" id="buy-box">
+              <button class="btn btn--solid btn--wide" id="atc-btn">Add to Cart</button>
+            </div>
+            <div class="shopify-slot" style="margin-top:.75rem;"><strong>[Shopify: add to cart + dynamic checkout]</strong>
+              Wired to product form / Cart AJAX API + Shop Pay express button in Dawn.</div>
+
+            <p class="stock-note"><span class="dot"></span><span><strong>In stock</strong> — only <span id="stock-n">14</span> left in this size &nbsp;<span class="muted">[SHOPIFY: inventory_quantity]</span></span></p>
+            <p class="delivery-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 6h11v10h-11zM13.5 9.5H18l3 3.5v3h-7.5"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
+              Order today — arrives <strong id="delivery-window">&nbsp;</strong></p>
+
+            <!-- trust badges -->
+            <div class="trust-badges">
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.4-9.2-8.6C1.2 9.2 3 6 6.2 6c2 0 3.3 1 4.1 2.2L12 10l1.7-1.8C14.5 7 15.8 6 17.8 6 21 6 22.8 9.2 21.2 12.4 19 16.6 12 21 12 21Z"/></svg>Ethically made</div>
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9h11a5 5 0 0 1 0 10H8"/><path d="M8 5 4 9l4 4"/></svg>Free exchanges</div>
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 17C7 13 9 13 12 15s5 2 9-2"/><path d="M3 11C7 7 9 7 12 9s5 2 9-2" stroke-dasharray="2.5 2.5"/></svg>Premium materials</div>
+              <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4.5"/></svg>Secure checkout</div>
+            </div>
+
+            <!-- personalization upsell -->
+            <div class="shopify-slot" style="margin-top:1rem;"><strong>[Shopify app: custom embroidery — “Tap Stitch”, confirm exact app name]</strong>
+              Optional personalization block: add name / initials in Arabic or English embroidery, +$12.</div>
+
+            <!-- accordions -->
+            <div class="pdp-accordion">
+              <details open>
+                <summary>Details &amp; Materials</summary>
+                <div class="acc-body"><ul id="pdp-details" style="margin:0; padding-left:1.1rem;"></ul></div>
+              </details>
+              <details id="size-guide">
+                <summary>Size &amp; Fit</summary>
+                <div class="acc-body">Unisex sizing. Model wears size M (6'0" / 183cm). Relaxed pieces run generous — size down for a closer cut. <span class="muted">[SHOPIFY: size chart metafield / app]</span></div>
+              </details>
+              <details>
+                <summary>Shipping &amp; Returns</summary>
+                <div class="acc-body">Free worldwide shipping over $100. Ships in 2–4 business days via tracked courier. 30-day returns and free exchanges — see our <a href="shipping.html" style="text-decoration:underline;">Shipping Policy</a>. <span class="muted">[SHOPIFY app: print-on-demand fulfilment — “Print Fold”, confirm: Printful?]</span></div>
+              </details>
+              <details>
+                <summary>The Giving</summary>
+                <div class="acc-body" id="pdp-giving"></div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <!-- impact section -->
+        <section class="impact" data-reveal aria-label="Where your purchase goes">
+          <div class="impact__head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.4-9.2-8.6C1.2 9.2 3 6 6.2 6c2 0 3.3 1 4.1 2.2L12 10l1.7-1.8C14.5 7 15.8 6 17.8 6 21 6 22.8 9.2 21.2 12.4 19 16.6 12 21 12 21Z"/></svg>
+            <h2 class="h-3">Where this piece gives back — <span id="impact-country"></span></h2>
+          </div>
+          <p class="muted" id="impact-lead"></p>
+          <div class="impact__stats" id="impact-stats"></div>
+          <p class="small muted" style="margin-bottom:1.25rem;">Figures shown are placeholders — [CONFIRM: live programme stats from Human Appeal reporting].</p>
+          <a class="btn btn--gold" href="donate.html">Give Directly to This Appeal</a>
+        </section>
+
+        <!-- reviews -->
+        <section class="section--tight" style="padding-bottom:0;">
+          <div class="section-head section-head--split" data-reveal>
+            <div>
+              <p class="kicker">Reviews</p>
+              <h2 class="h-2" style="margin-top:1rem;">Worn &amp; vouched for</h2>
+            </div>
+            <span id="review-summary"></span>
+          </div>
+          <div class="shopify-slot" style="margin-bottom:1.5rem;"><strong>[Shopify app: product reviews — Judge.me / Loox, confirm choice]</strong> Full review list, photos and star breakdown render here. Cards below are layout placeholders.</div>
+          <div class="blog-grid">
+            <article class="review-card" data-reveal><span class="rating__stars" aria-hidden="true" data-stars></span>
+              <p class="review-card__text">"The embroidery is unreal in person. People stop me to ask about it — then I get to tell them the story."</p>
+              <p class="review-card__meta"><strong>Amina K.</strong> · Verified buyer · London</p></article>
+            <article class="review-card" data-reveal data-reveal-delay="80"><span class="rating__stars" aria-hidden="true" data-stars></span>
+              <p class="review-card__text">"Heavyweight, structured, sits like a premium hoodie should. The fact it gives back is the bonus, not the pitch."</p>
+              <p class="review-card__meta"><strong>Yusuf R.</strong> · Verified buyer · Toronto</p></article>
+            <article class="review-card" data-reveal data-reveal-delay="160"><span class="rating__stars" aria-hidden="true" data-stars></span>
+              <p class="review-card__text">"Bought one for me and one for my dad. He hasn't taken his off since. That says everything."</p>
+              <p class="review-card__meta"><strong>Sara M.</strong> · Verified buyer · Dubai</p></article>
+          </div>
+        </section>
+
+        <!-- cross-sell -->
+        <section class="section--tight" data-carousel>
+          <div class="section-head section-head--split" data-reveal>
+            <div>
+              <p class="kicker">Complete the Look</p>
+              <h2 class="h-2" style="margin-top:1rem;">Worn together</h2>
+            </div>
+            <div class="carousel__nav">
+              <button class="carousel__btn" data-carousel-prev aria-label="Previous products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <button class="carousel__btn" data-carousel-next aria-label="Next products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+          </div>
+          <!-- [SHOPIFY: product recommendations API / related products section] -->
+          <div class="carousel"><div class="carousel__track" id="related-track"></div></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- sticky add-to-cart -->
+    <div class="sticky-atc" id="sticky-atc" aria-hidden="true">
+      <div class="sticky-atc__inner">
+        <div class="sticky-atc__info">
+          <p class="sticky-atc__title" id="sticky-title"></p>
+          <p class="sticky-atc__price" id="sticky-price"></p>
+        </div>
+        <span class="sticky-atc__spacer"></span>
+        <label class="visually-hidden" for="sticky-size">Size</label>
+        <select id="sticky-size"></select>
+        <button class="btn btn--solid" id="sticky-atc-btn">Add to Cart</button>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    /* PDP renderer — stands in for Dawn's main-product.liquid.
+       [SHOPIFY: all product data below comes from the product object] */
+    const handle = new URLSearchParams(location.search).get("handle") || "made-of-mountains-hoodie";
+    const P = getProduct(handle);
+    const C = COUNTRIES[P.country] || { name: "All Countries", arabic: "الكل", accent: "var(--gold)", impact: COUNTRIES.palestine.impact };
+
+    document.title = P.title + " — Human Appeal Shop";
+    document.getElementById("bc-country").textContent = C.name;
+    document.getElementById("bc-country").href = "shop.html?country=" + P.country;
+    document.getElementById("bc-title").textContent = P.title;
+
+    document.getElementById("pdp-country").textContent = C.name + " Collection";
+    document.getElementById("pdp-country").style.color = C.accent;
+    document.getElementById("pdp-title").textContent = P.title;
+    document.getElementById("pdp-arabic").textContent = P.arabic;
+    document.getElementById("pdp-arabic-meaning").textContent = P.arabicMeaning;
+    document.getElementById("pdp-rating").innerHTML = HA_UI.stars(P.rating, P.reviews);
+    document.getElementById("pdp-price").innerHTML = formatPrice(P.price) + ' <span class="small muted" style="letter-spacing:0;">USD · [SHOPIFY: money filter + currency selector]</span>';
+    document.getElementById("pdp-story").innerHTML = "<p><em>" + P.story + "</em></p>";
+    document.getElementById("pdp-details").innerHTML = P.details.map(d => `<li>${d}</li>`).join("");
+    document.getElementById("pdp-giving").innerHTML = C.impact.lead + ' <span class="muted">[CONFIRM: % of profit / fixed amount per unit]</span>';
+
+    // gallery
+    const views = ["Front — on model", "Back print — full graphic", "Detail — embroidery close-up", "Fabric — texture macro"];
+    document.getElementById("pdp-gallery").innerHTML = `
+      <div class="ph r-portrait" data-reveal><span class="ph__label"><strong>Image 1 of 4</strong>${P.phLabel}</span></div>
+      <div class="pdp__gallery-row">
+        <div class="ph r-square" data-reveal data-reveal-delay="80"><span class="ph__label"><strong>Image</strong>${views[1]}</span></div>
+        <div class="ph r-square" data-reveal data-reveal-delay="140"><span class="ph__label"><strong>Image</strong>${views[2]}</span></div>
+      </div>
+      <div class="ph r-landscape" data-reveal data-reveal-delay="200"><span class="ph__label"><strong>Image</strong>${views[3]}</span></div>`;
+
+    // sizes
+    const sizeRow = document.getElementById("size-row");
+    const stickySize = document.getElementById("sticky-size");
+    const isApparel = !/Tumbler|Keffiyeh|Scarf/.test(P.type);
+    if (isApparel) {
+      sizeRow.innerHTML = SIZES.map(s => `<button type="button" class="size-btn" data-size="${s}" aria-pressed="false">${s}</button>`).join("");
+      stickySize.innerHTML = '<option value="">Size</option>' + SIZES.map(s => `<option>${s}</option>`).join("");
+      sizeRow.querySelectorAll(".size-btn").forEach(btn => btn.addEventListener("click", () => {
+        sizeRow.querySelectorAll(".size-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        document.getElementById("size-selected").textContent = btn.dataset.size;
+        stickySize.value = btn.dataset.size;
+      }));
+    } else {
+      sizeRow.innerHTML = '<p class="small muted">One size.</p>';
+      stickySize.innerHTML = "<option>One size</option>";
+      document.getElementById("size-selected").textContent = "one size";
+    }
+
+    // qty stepper
+    const qty = document.getElementById("qty-input");
+    document.getElementById("qty-minus").addEventListener("click", () => qty.value = Math.max(1, +qty.value - 1));
+    document.getElementById("qty-plus").addEventListener("click", () => qty.value = Math.min(9, +qty.value + 1));
+
+    // delivery estimate (display only)
+    const fmt = d => d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    const a = new Date(); a.setDate(a.getDate() + 4);
+    const b = new Date(); b.setDate(b.getDate() + 8);
+    document.getElementById("delivery-window").textContent = fmt(a) + " – " + fmt(b);
+
+    // ATC buttons — placeholder behaviour only
+    ["atc-btn", "sticky-atc-btn"].forEach(id => document.getElementById(id).addEventListener("click", (e) => {
+      e.target.textContent = "Added ✓ [SHOPIFY: cart AJAX]";
+      setTimeout(() => e.target.textContent = "Add to Cart", 1600);
+      document.getElementById("cart-drawer")?.classList.add("is-open");
+      document.getElementById("cart-drawer")?.setAttribute("aria-hidden", "false");
+    }));
+
+    // sticky ATC visibility
+    document.getElementById("sticky-title").textContent = P.title;
+    document.getElementById("sticky-price").textContent = formatPrice(P.price);
+    const stickyBar = document.getElementById("sticky-atc");
+    const buyBox = document.getElementById("buy-box");
+    let stickyShown = null;
+    function updateSticky() {
+      const show = buyBox.getBoundingClientRect().bottom < 0;
+      if (show === stickyShown) return;
+      stickyShown = show;
+      stickyBar.classList.toggle("is-visible", show);
+      stickyBar.setAttribute("aria-hidden", String(!show));
+      document.body.classList.toggle("has-sticky-atc", show);
+    }
+    window.addEventListener("scroll", updateSticky, { passive: true });
+    updateSticky();
+
+    // impact
+    document.getElementById("impact-country").textContent = C.name;
+    document.getElementById("impact-lead").textContent = C.impact.lead;
+    document.getElementById("impact-stats").innerHTML = C.impact.stats.map(s =>
+      `<div class="impact__stat"><strong>${s.n}</strong><span>${s.l}</span></div>`).join("");
+
+    // review stars + summary
+    document.querySelectorAll("[data-stars]").forEach(el => {
+      el.className = "rating__stars"; el.innerHTML = HA_ICONS.star.repeat(5);
+      el.style.color = "var(--gold)"; el.style.display = "inline-flex"; el.style.gap = "1px";
+      el.querySelectorAll("svg").forEach(s => { s.style.width = ".85rem"; s.style.height = ".85rem"; });
+    });
+    document.getElementById("review-summary").innerHTML = HA_UI.stars(P.rating, P.reviews);
+
+    // related products — same country first, then rest
+    const related = PRODUCTS.filter(p => p.handle !== P.handle)
+      .sort((x, y) => (y.country === P.country) - (x.country === P.country)).slice(0, 5);
+    document.getElementById("related-track").innerHTML = related.map((p, i) => HA_UI.productCard(p, i * 60)).join("");
+
+    HA_REVEAL(document);
+  </script>
+</body>
+</html>
