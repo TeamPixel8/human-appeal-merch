@@ -137,6 +137,8 @@ em, i{ font-style:normal !important; }
 
 /* ---- footer: light gray band, black text ---- */
 .site-footer{ background:#EAEAEA; color:#444; }
+/* footer is light in wireframe, so keep the logo dark (no invert) */
+.site-footer .brand__logo{ filter:none; opacity:1; }
 .site-footer h4{ color:#111; }
 .site-footer .brand__sub{ color:#555; }
 .site-footer__bottom{ border-top-color:#C9C9C9; }

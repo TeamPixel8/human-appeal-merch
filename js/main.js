@@ -59,9 +59,7 @@
 
   const brandHTML = (tag) => `
     <${tag} class="brand-wrap"><a class="brand" href="index.html" aria-label="Human Appeal Shop — home">
-      <span class="brand__arabic" aria-hidden="true">إنسان</span>
-      <span class="brand__word">Human Appeal</span>
-      <span class="brand__sub">The Shop · Collection 001</span>
+      <img class="brand__logo" src="images/logo.svg" alt="Human Appeal Shop" width="619" height="621" />
     </a></${tag}>`;
 
   const headerMount = document.getElementById("site-header");
@@ -307,7 +305,7 @@
           <div class="ph r-portrait"><span class="ph__label"><strong>Image</strong>${p.phLabel}</span></div>
         </div>
         <div class="product-card__body">
-          <p class="product-card__country" style="color:${c.accent}">${c.name} · <span class="arabic" lang="ar">${c.arabic || "الكل"}</span></p>
+          <p class="product-card__country" style="color:${c.accent}">${c.name}</p>
           <h3 class="product-card__title">${p.title}</h3>
           <p class="product-card__type">${p.type}</p>
           <div class="product-card__meta">
