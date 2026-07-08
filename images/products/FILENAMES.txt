@@ -1,0 +1,87 @@
+PRODUCT PHOTO DROP — 55 files, all lowercase .jpg, placed in this folder.
+
+Per product:
+  {handle}.jpg      = card thumbnail (shop grid, home carousel, related, collection)
+  {handle}-1.jpg    = detail gallery — front / on model
+  {handle}-2.jpg    = detail gallery — back print
+  {handle}-3.jpg    = detail gallery — detail close-up
+  {handle}-4.jpg    = detail gallery — fabric macro
+
+Priority: the 11 {handle}.jpg thumbnails fill every product card sitewide.
+
+── 1. Made of Mountains (Pakistan · hoodie)
+[ ] made-of-mountains-hoodie.jpg
+[ ] made-of-mountains-hoodie-1.jpg
+[ ] made-of-mountains-hoodie-2.jpg
+[ ] made-of-mountains-hoodie-3.jpg
+[ ] made-of-mountains-hoodie-4.jpg
+
+── 2. Truck Art (Pakistan · crewneck)
+[ ] truck-art-crewneck.jpg
+[ ] truck-art-crewneck-1.jpg
+[ ] truck-art-crewneck-2.jpg
+[ ] truck-art-crewneck-3.jpg
+[ ] truck-art-crewneck-4.jpg
+
+── 3. Cedar of the Coast (Lebanon · hoodie)
+[ ] cedar-of-the-coast-hoodie.jpg
+[ ] cedar-of-the-coast-hoodie-1.jpg
+[ ] cedar-of-the-coast-hoodie-2.jpg
+[ ] cedar-of-the-coast-hoodie-3.jpg
+[ ] cedar-of-the-coast-hoodie-4.jpg
+
+── 4. Vintage Beirut (Lebanon · long sleeve)
+[ ] vintage-beirut-long-sleeve.jpg
+[ ] vintage-beirut-long-sleeve-1.jpg
+[ ] vintage-beirut-long-sleeve-2.jpg
+[ ] vintage-beirut-long-sleeve-3.jpg
+[ ] vintage-beirut-long-sleeve-4.jpg
+
+── 5. Tatreez Border (Palestine · hoodie)
+[ ] tatreez-border-hoodie.jpg
+[ ] tatreez-border-hoodie-1.jpg
+[ ] tatreez-border-hoodie-2.jpg
+[ ] tatreez-border-hoodie-3.jpg
+[ ] tatreez-border-hoodie-4.jpg
+
+── 6. Olive Branch (Palestine · crewneck)
+[ ] olive-branch-crewneck.jpg
+[ ] olive-branch-crewneck-1.jpg
+[ ] olive-branch-crewneck-2.jpg
+[ ] olive-branch-crewneck-3.jpg
+[ ] olive-branch-crewneck-4.jpg
+
+── 7. Pyramid Silhouette (Sudan · hoodie)
+[ ] pyramid-silhouette-hoodie.jpg
+[ ] pyramid-silhouette-hoodie-1.jpg
+[ ] pyramid-silhouette-hoodie-2.jpg
+[ ] pyramid-silhouette-hoodie-3.jpg
+[ ] pyramid-silhouette-hoodie-4.jpg
+
+── 8. Nile Heritage (Sudan · long sleeve)
+[ ] nile-heritage-long-sleeve.jpg
+[ ] nile-heritage-long-sleeve-1.jpg
+[ ] nile-heritage-long-sleeve-2.jpg
+[ ] nile-heritage-long-sleeve-3.jpg
+[ ] nile-heritage-long-sleeve-4.jpg
+
+── 9. Heritage Keffiyeh (Palestine · keffiyeh)
+[ ] heritage-keffiyeh.jpg
+[ ] heritage-keffiyeh-1.jpg
+[ ] heritage-keffiyeh-2.jpg
+[ ] heritage-keffiyeh-3.jpg
+[ ] heritage-keffiyeh-4.jpg
+
+── 10. Hunza Valley Scarf (Pakistan · scarf)
+[ ] hunza-wool-scarf.jpg
+[ ] hunza-wool-scarf-1.jpg
+[ ] hunza-wool-scarf-2.jpg
+[ ] hunza-wool-scarf-3.jpg
+[ ] hunza-wool-scarf-4.jpg
+
+── 11. Sabr Tumbler (accessory)
+[ ] sabr-tumbler.jpg
+[ ] sabr-tumbler-1.jpg
+[ ] sabr-tumbler-2.jpg
+[ ] sabr-tumbler-3.jpg
+[ ] sabr-tumbler-4.jpg

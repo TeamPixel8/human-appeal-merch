@@ -24,7 +24,7 @@
     <section class="section--tight">
       <div class="container feature-split">
         <a href="blog-post.html" data-reveal>
-          <div class="ph r-landscape"><span class="ph__label"><strong>Image</strong>Feature — tatreez artisan hands at the loom, Ramallah</span></div>
+          <div class="ph r-landscape"><img src="images/journal/featured.jpg" alt="Featured journal story" loading="lazy" onerror="this.remove()" /><span class="ph__label"><strong>Image</strong>Feature — tatreez artisan hands at the loom, Ramallah</span></div>
         </a>
         <div data-reveal data-reveal-delay="120">
           <p class="blog-card__cat">Craft · Palestine</p>
@@ -57,7 +57,7 @@
     ];
     document.getElementById("blog-grid").innerHTML = POSTS.map((p, i) => `
       <a class="blog-card" href="blog-post.html" data-reveal data-reveal-delay="${(i % 3) * 80}">
-        <div class="ph r-landscape"><span class="ph__label"><strong>Image</strong>${p.img}</span></div>
+        <div class="ph r-landscape"><img src="images/journal/post-${i + 1}.jpg" alt="${p.title}" loading="lazy" onerror="this.remove()" /><span class="ph__label"><strong>Image</strong>${p.img}</span></div>
         <div class="blog-card__body">
           <p class="blog-card__cat">${p.cat}</p>
           <h3 class="blog-card__title">${p.title}</h3>

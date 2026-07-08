@@ -77,7 +77,7 @@
     <section class="section">
       <div class="container feature-split">
         <div data-reveal>
-          <div class="ph r-landscape"><span class="ph__label"><strong>Image</strong>Journal — tatreez artisan hands at the loom, Ramallah</span></div>
+          <div class="ph r-landscape"><img src="images/journal/featured.jpg" alt="Featured journal story" loading="lazy" onerror="this.remove()" /><span class="ph__label"><strong>Image</strong>Journal — tatreez artisan hands at the loom, Ramallah</span></div>
         </div>
         <div data-reveal data-reveal-delay="120">
           <p class="kicker">From the Journal</p>
@@ -97,12 +97,12 @@
           <p class="lede" style="margin-top:1.25rem;">Real people, real streets — from Friday prayers to family dinners to the long drive home.</p>
         </div>
         <div class="lifestyle-grid">
-          <div class="ph ph--dark r-portrait" data-reveal><span class="ph__label"><strong>Lifestyle</strong>Group shot — friends outside the masjid, golden hour</span></div>
-          <div class="ph ph--dark r-square" data-reveal data-reveal-delay="80"><span class="ph__label"><strong>Lifestyle</strong>Detail — embroidered chest hit, hands in pockets</span></div>
-          <div class="ph ph--dark r-tall" data-reveal data-reveal-delay="160"><span class="ph__label"><strong>Lifestyle</strong>Portrait — Made of Mountains hoodie, city rooftop</span></div>
-          <div class="ph ph--dark r-square" data-reveal><span class="ph__label"><strong>Lifestyle</strong>Keffiyeh styling — layered street fit</span></div>
-          <div class="ph ph--dark r-landscape" data-reveal data-reveal-delay="80"><span class="ph__label"><strong>Lifestyle</strong>Family iftar table — crewnecks, laughter, dates</span></div>
-          <div class="ph ph--dark r-portrait" data-reveal data-reveal-delay="160"><span class="ph__label"><strong>Lifestyle</strong>Back print — Cedar of the Coast, walking away</span></div>
+          <div class="ph ph--dark r-portrait" data-reveal><img src="images/gallery/worn-1.jpg" alt="Group shot — friends outside the masjid" loading="lazy" onerror="this.remove()" /><span class="ph__label"><strong>Lifestyle</strong>Group shot — friends outside the masjid, golden hour</span></div>
+          <div class="ph ph--dark r-square" data-reveal data-reveal-delay="80"><img src="images/gallery/worn-2.jpg" alt="Detail — embroidered chest hit" loading="lazy" onerror="this.remove()" /><span class="ph__label"><strong>Lifestyle</strong>Detail — embroidered chest hit, hands in pockets</span></div>
+          <div class="ph ph--dark r-tall" data-reveal data-reveal-delay="160"><img src="images/gallery/worn-3.jpg" alt="Portrait — Made of Mountains hoodie, city rooftop" loading="lazy" onerror="this.remove()" /><span class="ph__label"><strong>Lifestyle</strong>Portrait — Made of Mountains hoodie, city rooftop</span></div>
+          <div class="ph ph--dark r-square" data-reveal><img src="images/gallery/worn-4.jpg" alt="Keffiyeh styling — layered street fit" loading="lazy" onerror="this.remove()" /><span class="ph__label"><strong>Lifestyle</strong>Keffiyeh styling — layered street fit</span></div>
+          <div class="ph ph--dark r-landscape" data-reveal data-reveal-delay="80"><img src="images/gallery/worn-5.jpg" alt="Family iftar table" loading="lazy" onerror="this.remove()" /><span class="ph__label"><strong>Lifestyle</strong>Family iftar table — crewnecks, laughter, dates</span></div>
+          <div class="ph ph--dark r-portrait" data-reveal data-reveal-delay="160"><img src="images/gallery/worn-6.jpg" alt="Back print — Cedar of the Coast, walking away" loading="lazy" onerror="this.remove()" /><span class="ph__label"><strong>Lifestyle</strong>Back print — Cedar of the Coast, walking away</span></div>
         </div>
       </div>
     </section>
@@ -144,7 +144,7 @@
     // Shop-by-country cards
     document.getElementById("country-grid").innerHTML = Object.entries(COUNTRIES).map(([key, c], i) => `
       <a class="country-card" href="shop.html?country=${key}" data-reveal data-reveal-delay="${i * 90}">
-        <div class="ph r-portrait"><span class="ph__label"><strong>Image</strong>${c.name} — hero lifestyle / landscape shot</span></div>
+        <div class="ph r-portrait"><img src="images/countries/${key}.jpg" alt="${c.name}" loading="lazy" onerror="this.remove()" /><span class="ph__label"><strong>Image</strong>${c.name} — hero lifestyle / landscape shot</span></div>
         <div class="country-card__body">
           <h3 class="country-card__name">${c.name}</h3>
           <p class="country-card__line">${c.line}</p>

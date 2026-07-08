@@ -189,13 +189,14 @@
 
     // gallery
     const views = ["Front — on model", "Back print — full graphic", "Detail — embroidery close-up", "Fabric — texture macro"];
+    const gimg = (n, alt) => `<img src="images/products/${P.handle}-${n}.jpg" alt="${P.title} — ${alt}" loading="lazy" onerror="this.remove()" />`;
     document.getElementById("pdp-gallery").innerHTML = `
-      <div class="ph r-portrait" data-reveal><span class="ph__label"><strong>Image 1 of 4</strong>${P.phLabel}</span></div>
+      <div class="ph r-portrait" data-reveal>${gimg(1, views[0])}<span class="ph__label"><strong>Image 1 of 4</strong>${P.phLabel}</span></div>
       <div class="pdp__gallery-row">
-        <div class="ph r-square" data-reveal data-reveal-delay="80"><span class="ph__label"><strong>Image</strong>${views[1]}</span></div>
-        <div class="ph r-square" data-reveal data-reveal-delay="140"><span class="ph__label"><strong>Image</strong>${views[2]}</span></div>
+        <div class="ph r-square" data-reveal data-reveal-delay="80">${gimg(2, views[1])}<span class="ph__label"><strong>Image</strong>${views[1]}</span></div>
+        <div class="ph r-square" data-reveal data-reveal-delay="140">${gimg(3, views[2])}<span class="ph__label"><strong>Image</strong>${views[2]}</span></div>
       </div>
-      <div class="ph r-landscape" data-reveal data-reveal-delay="200"><span class="ph__label"><strong>Image</strong>${views[3]}</span></div>`;
+      <div class="ph r-landscape" data-reveal data-reveal-delay="200">${gimg(4, views[3])}<span class="ph__label"><strong>Image</strong>${views[3]}</span></div>`;
 
     // sizes
     const sizeRow = document.getElementById("size-row");

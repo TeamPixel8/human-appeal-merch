@@ -26,7 +26,7 @@
 
     <section style="padding-bottom:5rem;">
       <div class="container" data-reveal>
-        <div class="ph r-hero"><span class="ph__label"><strong>Image</strong>Field documentary — aid distribution, dignity-first framing (no poverty-porn imagery)</span></div>
+        <div class="ph r-hero"><img src="images/pages/donate-hero.jpg" alt="Field documentary — aid distribution" loading="lazy" onerror="this.remove()" /><span class="ph__label"><strong>Image</strong>Field documentary — aid distribution, dignity-first framing (no poverty-porn imagery)</span></div>
       </div>
     </section>
 
@@ -86,7 +86,7 @@
       return `
       <article class="campaign-card" data-reveal data-reveal-delay="${i * 90}">
         <span class="campaign-card__accent" style="background:${c.accent}"></span>
-        <div class="ph r-wide"><span class="ph__label"><strong>Image</strong>${c.name} appeal — field photography</span></div>
+        <div class="ph r-wide"><img src="images/countries/${key}-appeal.jpg" alt="${c.name} appeal" loading="lazy" onerror="this.remove()" /><span class="ph__label"><strong>Image</strong>${c.name} appeal — field photography</span></div>
         <div class="campaign-card__body">
           <p class="kicker kicker--bare" style="color:${c.accent}">${c.name} · <span class="arabic" lang="ar">${c.arabic}</span></p>
           <h3 class="h-3">${a.title}</h3>
