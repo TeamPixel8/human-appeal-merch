@@ -97,9 +97,8 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.4-9.2-8.6C1.2 9.2 3 6 6.2 6c2 0 3.3 1 4.1 2.2L12 10l1.7-1.8C14.5 7 15.8 6 17.8 6 21 6 22.8 9.2 21.2 12.4 19 16.6 12 21 12 21Z"/></svg>
             <h2 class="h-3">Where this piece gives back — <span id="impact-country"></span></h2>
           </div>
-          <p class="muted" id="impact-lead"></p>
           <div class="impact__stats" id="impact-stats"></div>
-          <p class="small muted" style="margin-bottom:1.25rem;">Figures shown are placeholders — [CONFIRM: live programme stats from Human Appeal reporting].</p>
+          <p class="muted" id="impact-lead" style="margin-bottom:1.5rem;"></p>
           <a class="btn btn--gold" href="donate.html">Give Directly to This Appeal</a>
         </section>
 
@@ -165,7 +164,7 @@
   <script>
     /* PDP renderer — stands in for Dawn's main-product.liquid.
        [SHOPIFY: all product data below comes from the product object] */
-    const handle = new URLSearchParams(location.search).get("handle") || "made-of-mountains-hoodie";
+    const handle = new URLSearchParams(location.search).get("handle") || "pakistan-1";
     const P = getProduct(handle);
     const C = COUNTRIES[P.country] || { name: "All Countries", arabic: "الكل", accent: "var(--gold)", impact: COUNTRIES.palestine.impact };
 
@@ -181,18 +180,16 @@
     document.getElementById("pdp-price").innerHTML = formatPrice(P.price) + ' <span class="small muted" style="letter-spacing:0;">USD · [SHOPIFY: money filter + currency selector]</span>';
     document.getElementById("pdp-story").innerHTML = "<p><em>" + P.story + "</em></p>";
     document.getElementById("pdp-details").innerHTML = P.details.map(d => `<li>${d}</li>`).join("");
-    document.getElementById("pdp-giving").innerHTML = C.impact.lead + ' <span class="muted">[CONFIRM: % of profit / fixed amount per unit]</span>';
+    document.getElementById("pdp-giving").innerHTML = "Every " + P.title + " funds Human Appeal's work in " + C.name + ". " + C.impact.lead;
 
-    // gallery
-    const views = ["Front — on model", "Back print — full graphic", "Detail — embroidery close-up", "Fabric — texture macro"];
-    const gimg = (n, alt) => `<img src="images/products/${P.handle}-${n}.jpg" alt="${P.title} — ${alt}" loading="lazy" onerror="this.remove()" />`;
-    document.getElementById("pdp-gallery").innerHTML = `
-      <div class="ph r-portrait" data-reveal>${gimg(1, views[0])}<span class="ph__label"><strong>Image 1 of 4</strong>${P.phLabel}</span></div>
-      <div class="pdp__gallery-row">
-        <div class="ph r-square" data-reveal data-reveal-delay="80">${gimg(2, views[1])}<span class="ph__label"><strong>Image</strong>${views[1]}</span></div>
-        <div class="ph r-square" data-reveal data-reveal-delay="140">${gimg(3, views[2])}<span class="ph__label"><strong>Image</strong>${views[2]}</span></div>
-      </div>
-      <div class="ph r-landscape" data-reveal data-reveal-delay="200">${gimg(4, views[3])}<span class="ph__label"><strong>Image</strong>${views[3]}</span></div>`;
+    // gallery — front (+ back where the design has one)
+    const gimg = (side, label, delay) => `
+      <div class="ph ph--product r-square" data-reveal ${delay ? `data-reveal-delay="${delay}"` : ""}>
+        <img src="${productImg(P.handle, side)}" alt="${P.title} — ${label}" loading="lazy" onerror="this.remove()" />
+        <span class="ph__label"><strong>${P.title}</strong>${label}</span>
+      </div>`;
+    document.getElementById("pdp-gallery").innerHTML =
+      gimg("front", "Front") + (P.hasBack ? gimg("back", "Back print", 100) : "");
 
     // sizes
     const sizeRow = document.getElementById("size-row");
@@ -252,8 +249,8 @@
     // impact
     document.getElementById("impact-country").textContent = C.name;
     document.getElementById("impact-lead").textContent = C.impact.lead;
-    document.getElementById("impact-stats").innerHTML = C.impact.stats.map(s =>
-      `<div class="impact__stat"><strong>${s.n}</strong><span>${s.l}</span></div>`).join("");
+    document.getElementById("impact-stats").innerHTML =
+      `<div class="impact__stat impact__stat--hero"><strong>${C.impact.people}</strong><span>people helped in ${C.name} — and counting</span></div>`;
 
     // review stars + summary
     document.querySelectorAll("[data-stars]").forEach(el => {

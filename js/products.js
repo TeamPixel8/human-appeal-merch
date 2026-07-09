@@ -1,9 +1,13 @@
 /* ============================================================
    HUMAN APPEAL SHOP — launch collection data
-   [SHOPIFY: this entire file is a stand-in for Shopify product
-   objects. In the Dawn build, collection grids render from
-   {{ collection.products }} and PDPs from {{ product }} — this
-   data maps 1:1 to product metafields (story, arabic, impact).]
+   [SHOPIFY: stand-in for Shopify product objects. In the Dawn
+   build, collections render from {{ collection.products }} and
+   PDPs from {{ product }} — this maps 1:1 to product metafields
+   (story, impact, front/back media).]
+
+   Drop 001 — 12 designs across 4 countries.
+   Product images: images/products/{handle}-front.png (+ -back.png).
+   Impact figures are Human Appeal's own reported numbers.
    ============================================================ */
 
 const COUNTRIES = {
@@ -14,12 +18,8 @@ const COUNTRIES = {
     line: "Mountains, minarets, and the roads between them.",
     palette: ["#14532D", "#F6F2E9", "#B98A2E", "#1E3A5F"],
     impact: {
-      lead: "Every Pakistan piece supports flood recovery and clean-water programmes in Sindh and Balochistan.",
-      stats: [
-        { n: "1,200+", l: "families given safe drinking water" },
-        { n: "14", l: "water wells restored this year" },
-        { n: "3", l: "school rebuilds in progress" },
-      ],
+      people: "1,535,095",
+      lead: "A key hub with a regional office and five field offices. In 2023 we delivered Qurbani, winter aid, flood relief, orphan support, wells, and flood-resistant homes.",
     },
   },
   lebanon: {
@@ -29,12 +29,8 @@ const COUNTRIES = {
     line: "The cedar stands. The coast remembers.",
     palette: ["#2F4A32", "#7F1D1D", "#F6F2E9", "#C9A97C"],
     impact: {
-      lead: "Every Lebanon piece supports food security and family relief programmes in Beirut and the Bekaa Valley.",
-      stats: [
-        { n: "8,500", l: "hot meals served last winter" },
-        { n: "640", l: "family food parcels delivered monthly" },
-        { n: "2", l: "community kitchens kept running" },
-      ],
+      people: "92,289",
+      lead: "Our work in Lebanon spanned Qurbani and Ramadan projects, food security, emergency support, winter supplies, and hygiene items.",
     },
   },
   palestine: {
@@ -44,12 +40,8 @@ const COUNTRIES = {
     line: "Every stitch a memory. Every thread a return.",
     palette: ["#1B1712", "#7F1D1D", "#414D25", "#F6F2E9"],
     impact: {
-      lead: "Every Palestine piece supports emergency medical aid and orphan sponsorship in Gaza and the West Bank.",
-      stats: [
-        { n: "3,000+", l: "emergency medical kits delivered" },
-        { n: "420", l: "orphans in continuous sponsorship" },
-        { n: "6", l: "field clinics supplied each month" },
-      ],
+      people: "772,215",
+      lead: "In 2023 we focused on emergency aid, iftars, Qurbani meat, orphan support, olive-tree planting, clean water, school sanitation, psychosocial care, and ambulance services.",
     },
   },
   sudan: {
@@ -59,254 +51,135 @@ const COUNTRIES = {
     line: "Older than the pyramids they forgot to mention.",
     palette: ["#E9E1CE", "#B98A2E", "#1B1712", "#96502F"],
     impact: {
-      lead: "Every Sudan piece supports displaced families with shelter, food, and medical care along the Nile corridor.",
-      stats: [
-        { n: "2,100", l: "displaced families sheltered" },
-        { n: "17", l: "tonnes of food aid distributed" },
-        { n: "4", l: "mobile clinics on the road" },
-      ],
+      people: "21,331",
+      lead: "Our work in Sudan centred on families displaced by the conflict, alongside Ramadan iftars.",
     },
   },
 };
 
+/* garment spec blocks reused across the three series */
+const DETAILS = {
+  origin: [
+    "260gsm heavyweight combed cotton",
+    "Relaxed, boxy fit — true to size",
+    "Chest print: flag, GPS coordinates & country wordmark",
+    "Full-back print: provincial map, field offices & impact count",
+    "Ribbed crew collar, twin-needle hems",
+  ],
+  roots: [
+    "240gsm heavyweight combed cotton",
+    "Oversized fit — size down for a closer cut",
+    "Chest hit: “All of Humanity. One Human Appeal.”",
+    "Full-back print: national symbol, Arabic wordmark & impact count",
+    "Garment-dyed, pre-shrunk",
+  ],
+  landmark: [
+    "240gsm heavyweight combed cotton",
+    "Oversized fit — size down for a closer cut",
+    "Vintage-wash front print: arched wordmark over landmark line art",
+    "Arabic landmark name + national flag",
+    "Garment-dyed, pre-shrunk",
+  ],
+  crewneck: [
+    "400gsm garment-washed heavyweight fleece",
+    "Relaxed fit with dropped shoulder",
+    "Chest print: “Humans Helping Humans,” Arabic wordmark & flag",
+    "Ribbed collar, cuffs and hem",
+    "Vintage acid wash — each piece unique",
+  ],
+};
+
 const PRODUCTS = [
+  /* ---------------- Pakistan ---------------- */
   {
-    handle: "made-of-mountains-hoodie",
-    title: "Made of Mountains",
-    type: "Heavyweight Hoodie",
-    country: "pakistan",
-    price: 128,
-    rating: 4.9,
-    reviews: 87,
-    tag: "Best Seller",
-    arabic: "من الجبال",
-    arabicMeaning: "“From the mountains”",
-    story:
-      "K2 and the Hunza valley drawn in a single unbroken line across the back — because the mountains were never separate peaks, only one long horizon. Urdu calligraphy at the chest, small enough to be a secret. The coordinates of home run down the sleeve.",
-    details: [
-      "480gsm heavyweight organic cotton fleece",
-      "Embroidered Urdu chest hit · tonal stitch",
-      "K2 / Hunza line-art back print",
-      "City coordinates printed on left sleeve",
-      "Relaxed fit — size down for a closer cut",
-    ],
-    phLabel: "PRODUCT — Made of Mountains hoodie · flat lay, emerald",
+    handle: "pakistan-1", title: "Pakistan Origin", type: "Heavyweight Long Sleeve",
+    country: "pakistan", colour: "Emerald Green", price: 72, rating: 5.0, reviews: 128,
+    tag: "Best Seller", hasBack: true,
+    story: "Emerald heavyweight long sleeve. The chest carries Pakistan's coordinates beneath a crescent and star; turn around and the whole country opens up — a full provincial map from Gilgit-Baltistan down to Karachi, every field office marked. 1,535,095 people helped, worn on your back.",
+    details: DETAILS.origin,
   },
   {
-    handle: "truck-art-crewneck",
-    title: "Truck Art",
-    type: "Crewneck",
-    country: "pakistan",
-    price: 98,
-    rating: 4.8,
-    reviews: 54,
-    tag: null,
-    arabic: "پھول والی گاڑی",
-    arabicMeaning: "“The flowered truck”",
-    story:
-      "The highways of Pakistan are the world's longest-running art gallery. This crewneck carries a hand-drawn truck-art panel down one sleeve and geometric Islamic patterning across the yoke — loud where it should be, quiet everywhere else.",
-    details: [
-      "400gsm brushed-back organic fleece",
-      "Truck-art sleeve graphic · 6-colour print",
-      "Geometric patterning across back yoke",
-      "Ribbed collar, cuff and hem",
-      "True to size",
-    ],
-    phLabel: "PRODUCT — Truck Art crewneck · detail on sleeve",
+    handle: "pakistan-2", title: "Pakistan Roots", type: "Heavyweight Tee",
+    country: "pakistan", colour: "Olive", price: 58, rating: 4.9, reviews: 74,
+    tag: null, hasBack: true,
+    story: "Quiet on the front — “All of Humanity. One Human Appeal.” Loud on the back: a crescent and star drawn bold, the word پاکستان layered behind it like a memory you can't quite let go of. Back to the roots.",
+    details: DETAILS.roots,
   },
   {
-    handle: "cedar-of-the-coast-hoodie",
-    title: "Cedar of the Coast",
-    type: "Heavyweight Hoodie",
-    country: "lebanon",
-    price: 128,
-    rating: 5.0,
-    reviews: 42,
-    tag: "New",
-    arabic: "أرز الرب",
-    arabicMeaning: "“The cedars of God”",
-    story:
-      "A cedar older than every border drawn around it, printed tall across the back with the coastline running beneath its roots. The chest carries a single word in calligraphy — steadfast — because that is what cedars do.",
-    details: [
-      "480gsm heavyweight organic cotton fleece",
-      "Cedar tree back graphic · coastline base",
-      "Calligraphy chest hit · embroidered",
-      "Double-lined hood, hidden phone pocket",
-      "Relaxed fit",
-    ],
-    phLabel: "PRODUCT — Cedar of the Coast hoodie · back print",
+    handle: "pakistan-3", title: "Faisal Mosque", type: "Vintage Tee",
+    country: "pakistan", colour: "Vintage White", price: 58, rating: 4.9, reviews: 41,
+    tag: null, hasBack: false,
+    story: "The Faisal Mosque rendered in bold line art beneath an arched PAKISTAN — Islamabad's tent-shaped landmark against the Margalla Hills, the way you'd remember it from the back of a car window.",
+    details: DETAILS.landmark,
+  },
+
+  /* ---------------- Lebanon ---------------- */
+  {
+    handle: "lebanon-1", title: "Humans Helping Humans Crewneck", type: "Washed Crewneck",
+    country: "lebanon", colour: "Vintage Black", price: 98, rating: 5.0, reviews: 52,
+    tag: "New", hasBack: false,
+    story: "A washed-black crewneck with “Humans Helping Humans” at each shoulder and لبنان drawn large in outline across the chest. Heavyweight, acid-washed, broken-in from the first wear.",
+    details: DETAILS.crewneck,
   },
   {
-    handle: "vintage-beirut-long-sleeve",
-    title: "Vintage Beirut",
-    type: "Long Sleeve Tee",
-    country: "lebanon",
-    price: 64,
-    rating: 4.8,
-    reviews: 36,
-    tag: null,
-    arabic: "بيروت",
-    arabicMeaning: "“Beirut”",
-    story:
-      "A travel poster for a city that never needed one. Phoenician symbols set in a vintage frame — the alphabet started here, after all — with an olive branch embroidered at the cuff like a promise kept.",
-    details: [
-      "240gsm long-staple cotton jersey",
-      "Phoenician travel-poster front graphic",
-      "Embroidered olive branch at cuff",
-      "Vintage wash · garment dyed",
-      "True to size",
-    ],
-    phLabel: "PRODUCT — Vintage Beirut long sleeve · front graphic",
+    handle: "lebanon-2", title: "Lebanon Origin", type: "Heavyweight Long Sleeve",
+    country: "lebanon", colour: "White", price: 72, rating: 4.9, reviews: 63,
+    tag: null, hasBack: true,
+    story: "The cedar sits above LEBANON in deep red, coordinates flanking the trunk. On the back, a full governorate map from Akkar to Nabatieh — 92,289 people helped, mapped in the colours of the flag.",
+    details: DETAILS.origin,
   },
   {
-    handle: "tatreez-border-hoodie",
-    title: "Tatreez Border",
-    type: "Heavyweight Hoodie",
-    country: "palestine",
-    price: 128,
-    rating: 5.0,
-    reviews: 118,
-    tag: "Best Seller",
-    arabic: "تطريز",
-    arabicMeaning: "“Tatreez” — embroidery",
-    story:
-      "Tatreez is a language mothers taught daughters when nothing else could be carried. A woven embroidery border runs the full length of each sleeve — patterns from Ramallah and Gaza — beneath lettering textured like a keffiyeh's weave.",
-    details: [
-      "480gsm heavyweight organic cotton fleece",
-      "Woven tatreez sleeve borders · both arms",
-      "Keffiyeh-textured back lettering",
-      "Pattern references documented on hang tag",
-      "Relaxed fit",
-    ],
-    phLabel: "PRODUCT — Tatreez Border hoodie · sleeve detail",
+    handle: "lebanon-3", title: "Lebanon Roots", type: "Heavyweight Tee",
+    country: "lebanon", colour: "Brick Red", price: 58, rating: 4.8, reviews: 47,
+    tag: null, hasBack: true,
+    story: "Brick-red heavyweight tee. Minimal chest hit, and a cedar of Lebanon drawn tall across the back — the tree that has outlived every border drawn around it — with لبنان echoing behind. Back to the roots.",
+    details: DETAILS.roots,
   },
   {
-    handle: "olive-branch-crewneck",
-    title: "Olive Branch",
-    type: "Crewneck",
-    country: "palestine",
-    price: 98,
-    rating: 4.9,
-    reviews: 93,
-    tag: null,
-    arabic: "غصن الزيتون",
-    arabicMeaning: "“The olive branch”",
-    story:
-      "The Jerusalem skyline printed across the back — domes, minarets, bell towers, all of it, together. An olive branch embroidered over the heart, from trees that have outlived every empire that claimed them.",
-    details: [
-      "400gsm brushed-back organic fleece",
-      "Jerusalem skyline back print",
-      "Embroidered olive branch chest hit",
-      "Arabic typography at nape",
-      "True to size",
-    ],
-    phLabel: "PRODUCT — Olive Branch crewneck · chest embroidery",
+    handle: "lebanon-4", title: "Mohammad Al-Amin Mosque", type: "Vintage Tee",
+    country: "lebanon", colour: "Vintage White", price: 58, rating: 4.9, reviews: 38,
+    tag: null, hasBack: false,
+    story: "Beirut's Mohammad Al-Amin Mosque — the blue-domed silhouette on Martyrs' Square — traced in high-contrast line art beneath an arched LEBANON. A skyline that refused to fall.",
+    details: DETAILS.landmark,
+  },
+
+  /* ---------------- Palestine ---------------- */
+  {
+    handle: "gaza-1", title: "Palestine Origin", type: "Heavyweight Long Sleeve",
+    country: "palestine", colour: "Black", price: 72, rating: 5.0, reviews: 140,
+    tag: "Best Seller", hasBack: true,
+    story: "Black heavyweight long sleeve. The flag and coordinates sit quiet on the chest; the back holds the whole of Palestine — Jerusalem, Ramallah, Gaza, Hebron, Jaffa — mapped in green and red. 772,215 people helped.",
+    details: DETAILS.origin,
   },
   {
-    handle: "pyramid-silhouette-hoodie",
-    title: "Pyramid Silhouette",
-    type: "Heavyweight Hoodie",
-    country: "sudan",
-    price: 128,
-    rating: 4.9,
-    reviews: 31,
-    tag: "New",
-    arabic: "مروي",
-    arabicMeaning: "“Meroë” — city of pyramids",
-    story:
-      "Sudan has more pyramids than Egypt. Nobody tells you that. Gold line-art traces the steep Nubian silhouettes of Meroë across the chest, with geometric patterning down the sleeve in the old Kushite rhythm.",
-    details: [
-      "480gsm heavyweight organic cotton fleece",
-      "Gold line-art pyramid front print",
-      "Nubian geometric sleeve pattern",
-      "Metallic-thread accent stitching",
-      "Relaxed fit",
-    ],
-    phLabel: "PRODUCT — Pyramid Silhouette hoodie · gold line art",
+    handle: "gaza-2", title: "Palestine Roots", type: "Heavyweight Tee",
+    country: "palestine", colour: "Sand", price: 58, rating: 5.0, reviews: 116,
+    tag: null, hasBack: true,
+    story: "Sand heavyweight tee. The map of Palestine stands inside a keffiyeh — the fishnet and the tatreez zigzag woven straight into the print — with فلسطين layered behind and “Back to the Roots” above. A pattern that is itself a language.",
+    details: DETAILS.roots,
+  },
+
+  /* ---------------- Sudan ---------------- */
+  {
+    handle: "sudan-1", title: "Sudan Origin", type: "Heavyweight Long Sleeve",
+    country: "sudan", colour: "Ash Grey", price: 72, rating: 4.8, reviews: 34,
+    tag: null, hasBack: true,
+    story: "Ash-grey heavyweight long sleeve. SUDAN and its coordinates on the chest; on the back, every state from Northern to Blue Nile, from Khartoum to the Red Sea. 21,331 people helped along the Nile corridor.",
+    details: DETAILS.origin,
   },
   {
-    handle: "nile-heritage-long-sleeve",
-    title: "Nile Heritage",
-    type: "Long Sleeve Tee",
-    country: "sudan",
-    price: 64,
-    rating: 4.7,
-    reviews: 22,
-    tag: null,
-    arabic: "النيل",
-    arabicMeaning: "“The Nile”",
-    story:
-      "Two Niles meet at Khartoum and refuse to mix for miles — you can see the line in the water. The river runs down the front; a desert sunrise breaks across the back over a heritage map drawn from memory.",
-    details: [
-      "240gsm long-staple cotton jersey",
-      "Nile confluence front graphic",
-      "Desert sunrise back print · heritage map detail",
-      "Garment dyed in sand and clay tones",
-      "True to size",
-    ],
-    phLabel: "PRODUCT — Nile Heritage long sleeve · sunrise back",
+    handle: "sudan-2", title: "Sudan Roots", type: "Heavyweight Tee",
+    country: "sudan", colour: "Black", price: 58, rating: 4.9, reviews: 29,
+    tag: "New", hasBack: true,
+    story: "Black heavyweight tee. A hibiscus — Sudan's karkadeh, the flower brewed at every welcome — drawn in red across the back, السودان layered behind in green. Back to the roots.",
+    details: DETAILS.roots,
   },
   {
-    handle: "heritage-keffiyeh",
-    title: "Heritage Keffiyeh",
-    type: "Keffiyeh · Woven Cotton",
-    country: "palestine",
-    price: 68,
-    rating: 5.0,
-    reviews: 64,
-    tag: null,
-    arabic: "كوفية",
-    arabicMeaning: "“Keffiyeh”",
-    story:
-      "Woven, not printed — on looms, the slow way. The classic fishnet weave with a tonal Human Appeal selvedge mark you'd only notice if you knew to look.",
-    details: [
-      "100% woven cotton · traditional loom",
-      "120cm × 120cm",
-      "Hand-knotted tassels",
-      "Tonal selvedge brand mark",
-    ],
-    phLabel: "PRODUCT — Heritage keffiyeh · folded, detail weave",
-  },
-  {
-    handle: "hunza-wool-scarf",
-    title: "Hunza Valley Scarf",
-    type: "Woven Wool Scarf",
-    country: "pakistan",
-    price: 88,
-    rating: 4.8,
-    reviews: 19,
-    tag: null,
-    arabic: "هنزہ",
-    arabicMeaning: "“Hunza”",
-    story:
-      "Loomed wool in the colours the valley turns in October — emerald, gold, deep river blue. Finished with the mountain line from Made of Mountains woven into the final inches.",
-    details: [
-      "Fine loomed wool blend",
-      "Mountain line-art woven end panel",
-      "190cm × 35cm · fringed ends",
-    ],
-    phLabel: "PRODUCT — Hunza wool scarf · draped",
-  },
-  {
-    handle: "sabr-tumbler",
-    title: "Sabr Tumbler",
-    type: "Insulated Tumbler · 590ml",
-    country: "all",
-    price: 38,
-    rating: 4.9,
-    reviews: 45,
-    tag: null,
-    arabic: "صبر",
-    arabicMeaning: "“Sabr” — patience",
-    story:
-      "One word, engraved where your thumb rests: sabr. Patience. For the long days. Keeps cold for 24 hours, hot for 12 — longer than most tests last.",
-    details: [
-      "Double-wall vacuum stainless steel",
-      "Engraved Arabic word mark",
-      "590ml · fits standard cup holders",
-      "Powder-coat finish in bone",
-    ],
-    phLabel: "PRODUCT — Sabr tumbler · engraving detail",
+    handle: "sudan-3", title: "Khartoum Grand Mosque", type: "Vintage Tee",
+    country: "sudan", colour: "Vintage White", price: 58, rating: 4.8, reviews: 22,
+    tag: null, hasBack: false,
+    story: "The Khartoum Grand Mosque caught from below — minaret reaching past an arched SUDAN — in bold black line art. Where the two Niles meet, this is the skyline that greets them.",
+    details: DETAILS.landmark,
   },
 ];
 
@@ -314,6 +187,9 @@ const SIZES = ["XS", "S", "M", "L", "XL", "XXL"];
 
 function getProduct(handle) {
   return PRODUCTS.find((p) => p.handle === handle) || PRODUCTS[0];
+}
+function productImg(handle, side) {
+  return "images/products/" + handle + "-" + side + ".png";
 }
 function formatPrice(n) {
   return "$" + n.toFixed(2).replace(/\.00$/, "") + (Number.isInteger(n) ? ".00" : "");

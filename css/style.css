@@ -225,6 +225,12 @@ p:last-child{ margin-bottom:0; }
 .ph:has(> img){ border-color:transparent; }
 .ph:has(> img)::before{ display:none; }
 
+/* product mockups are garments on white — show the full garment on a clean
+   white tile (contain, never crop), the standard premium e-comm treatment */
+.ph--product{ background:#fff; border-color:var(--line-soft); }
+.ph--product > img{ object-fit:contain; }
+.ph--product:has(> img){ border-color:var(--line-soft); }
+
 /* Drop-in video layer (About brand film) — same idea as the photo layer.
    Add images/pages/about-story.mp4 (+ .jpg poster) and it plays; until then
    the play glyph + label show over the dark frame. */
@@ -717,9 +723,11 @@ p:last-child{ margin-bottom:0; }
 }
 @media (max-width:560px){ .impact__stats{ grid-template-columns:1fr; } }
 .impact__stat strong{
-  display:block; font-family:var(--serif); font-size:1.75rem; font-weight:500; color:var(--gold);
+  display:block; font-family:var(--serif); font-size:1.75rem; font-weight:700; color:var(--gold);
 }
 .impact__stat span{ font-size:.8rem; color:var(--ink-2); }
+.impact__stat--hero strong{ font-size:clamp(2.4rem,5vw,3.25rem); letter-spacing:-.01em; line-height:1; }
+.impact__stat--hero span{ font-size:.9rem; margin-top:.35rem; display:block; }
 
 /* ----------------------------------------------------------- carousels */
 .carousel{ position:relative; }

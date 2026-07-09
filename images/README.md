@@ -19,17 +19,16 @@ changes. If a file isn't there yet, the gray labeled placeholder shows instead
 - `journal/article-hero.jpg` — article hero (blog-post)
 - `journal/article-body.jpg` — in-article figure
 
-## Products  (`products/`)
-Card thumbnail — one per product, named by its handle:
-`made-of-mountains-hoodie.jpg`, `truck-art-crewneck.jpg`,
-`cedar-of-the-coast-hoodie.jpg`, `vintage-beirut-long-sleeve.jpg`,
-`tatreez-border-hoodie.jpg`, `olive-branch-crewneck.jpg`,
-`pyramid-silhouette-hoodie.jpg`, `nile-heritage-long-sleeve.jpg`,
-`heritage-keffiyeh.jpg`, `hunza-wool-scarf.jpg`, `sabr-tumbler.jpg`
+## Products  (`products/`)  — Drop 001, 12 designs
+Each product uses `{handle}-front.png` (card + PDP) and, where the design has a
+back print, `{handle}-back.png`. Handles:
 
-Product detail page gallery — 4 per product, `{handle}-1.jpg` … `{handle}-4.jpg`
-(e.g. `made-of-mountains-hoodie-1.jpg`, `-2.jpg`, `-3.jpg`, `-4.jpg`).
-1 = front on model, 2 = back print, 3 = detail, 4 = fabric macro.
+- Pakistan: `pakistan-1` (Origin LS), `pakistan-2` (Roots tee), `pakistan-3` (Faisal Mosque, front only)
+- Lebanon: `lebanon-1` (Crewneck, front only), `lebanon-2` (Origin LS), `lebanon-3` (Roots tee), `lebanon-4` (Al-Amin Mosque, front only)
+- Palestine: `gaza-1` (Origin LS), `gaza-2` (Roots tee)
+- Sudan: `sudan-1` (Origin LS), `sudan-2` (Roots tee), `sudan-3` (Khartoum Mosque, front only)
+
+Hats and additional pieces will be added in a later drop.
 
 ## Countries  (`countries/`)
 - Shop-by-country cards: `pakistan.jpg`, `lebanon.jpg`, `palestine.jpg`, `sudan.jpg`

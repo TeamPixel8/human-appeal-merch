@@ -302,7 +302,7 @@
       <a class="product-card" href="product.html?handle=${p.handle}" data-reveal ${revealDelay ? `data-reveal-delay="${revealDelay}"` : ""} data-country="${p.country}">
         <div class="product-card__media">
           ${p.tag ? `<span class="product-card__tag" style="background:${c.accent}">${p.tag}</span>` : ""}
-          <div class="ph r-portrait"><img src="images/products/${p.handle}.jpg" alt="${p.title} — ${p.type}" loading="lazy" onerror="this.remove()" /><span class="ph__label"><strong>Image</strong>${p.phLabel}</span></div>
+          <div class="ph ph--product r-square"><img src="${productImg(p.handle, 'front')}" alt="${p.title} — ${p.type}" loading="lazy" onerror="this.remove()" /><span class="ph__label"><strong>${p.title}</strong>${p.type}</span></div>
         </div>
         <div class="product-card__body">
           <p class="product-card__country" style="color:${c.accent}">${c.name}</p>
