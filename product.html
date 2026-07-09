@@ -182,19 +182,17 @@
     document.getElementById("pdp-details").innerHTML = P.details.map(d => `<li>${d}</li>`).join("");
     document.getElementById("pdp-giving").innerHTML = "Every " + P.title + " funds Human Appeal's work in " + C.name + ". " + C.impact.lead;
 
-    // gallery — front (+ back where the design has one)
-    const gimg = (side, label, delay) => `
-      <div class="ph ph--product r-square" data-reveal ${delay ? `data-reveal-delay="${delay}"` : ""}>
-        <img src="${productImg(P.handle, side)}" alt="${P.title} — ${label}" loading="lazy" onerror="this.remove()" />
-        <span class="ph__label"><strong>${P.title}</strong>${label}</span>
-      </div>`;
-    document.getElementById("pdp-gallery").innerHTML =
-      gimg("front", "Front") + (P.hasBack ? gimg("back", "Back print", 100) : "");
+    // gallery — every view for this product (shirt front/back, or hat colourways)
+    document.getElementById("pdp-gallery").innerHTML = productImages(P).map((src, i) => `
+      <div class="ph ph--product r-square" data-reveal ${i ? `data-reveal-delay="${i * 100}"` : ""}>
+        <img src="${src}" alt="${P.title} — view ${i + 1}" loading="lazy" onerror="this.remove()" />
+        <span class="ph__label"><strong>${P.title}</strong>${P.type}</span>
+      </div>`).join("");
 
     // sizes
     const sizeRow = document.getElementById("size-row");
     const stickySize = document.getElementById("sticky-size");
-    const isApparel = !/Tumbler|Keffiyeh|Scarf/.test(P.type);
+    const isApparel = !P.oneSize;
     if (isApparel) {
       sizeRow.innerHTML = SIZES.map(s => `<button type="button" class="size-btn" data-size="${s}" aria-pressed="false">${s}</button>`).join("");
       stickySize.innerHTML = '<option value="">Size</option>' + SIZES.map(s => `<option>${s}</option>`).join("");

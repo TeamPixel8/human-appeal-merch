@@ -10,18 +10,6 @@
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ================= wireframe mode =================
-     Grayscale schematic skin for stakeholder reviews.
-     Persisted in localStorage; ?wireframe=1 / ?wireframe=0 also sets it. */
-  const wfParam = new URLSearchParams(location.search).get("wireframe");
-  if (wfParam !== null) localStorage.setItem("ha_wireframe", wfParam === "0" ? "0" : "1");
-  const isWireframe = localStorage.getItem("ha_wireframe") === "1";
-  if (isWireframe) {
-    const sheet = document.querySelector('link[rel="stylesheet"][href$="style.css"]');
-    if (sheet) sheet.href = sheet.href.replace("style.css", "wireframe.css");
-    document.documentElement.classList.add("is-wireframe");
-  }
-
   /* ---------- svg icon kit (stroke 1.5, no emoji) ---------- */
   const ICONS = {
     search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
@@ -191,10 +179,6 @@
         </div>
       </footer>
 
-      <button class="wf-toggle" id="wf-toggle" type="button" aria-pressed="${isWireframe}">
-        ${isWireframe ? "View: Wireframe — switch to Styled" : "View: Styled — switch to Wireframe"}
-      </button>
-
       <button class="chat-fab" id="chat-fab" aria-label="Open support chat" aria-expanded="false">${ICONS.chat}</button>
       <div class="chat-pop" id="chat-pop" role="dialog" aria-label="Support chat">
         <p class="h-coll" style="font-size:.85rem; margin-bottom:.5rem;">Salaam — how can we help?</p>
@@ -240,14 +224,6 @@
   }
   bindDrawer("menu-open", "mobile-menu", "data-close-menu");
   bindDrawer("cart-open", "cart-drawer", "data-close-cart");
-
-  const wfToggle = document.getElementById("wf-toggle");
-  if (wfToggle) {
-    wfToggle.addEventListener("click", () => {
-      localStorage.setItem("ha_wireframe", isWireframe ? "0" : "1");
-      location.reload();
-    });
-  }
 
   const chatFab = document.getElementById("chat-fab");
   const chatPop = document.getElementById("chat-pop");
@@ -302,7 +278,7 @@
       <a class="product-card" href="product.html?handle=${p.handle}" data-reveal ${revealDelay ? `data-reveal-delay="${revealDelay}"` : ""} data-country="${p.country}">
         <div class="product-card__media">
           ${p.tag ? `<span class="product-card__tag" style="background:${c.accent}">${p.tag}</span>` : ""}
-          <div class="ph ph--product r-square"><img src="${productImg(p.handle, 'front')}" alt="${p.title} — ${p.type}" loading="lazy" onerror="this.remove()" /><span class="ph__label"><strong>${p.title}</strong>${p.type}</span></div>
+          <div class="ph ph--product r-square"><img src="${productImages(p)[0]}" alt="${p.title} — ${p.type}" loading="lazy" onerror="this.remove()" /><span class="ph__label"><strong>${p.title}</strong>${p.type}</span></div>
         </div>
         <div class="product-card__body">
           <p class="product-card__country" style="color:${c.accent}">${c.name}</p>

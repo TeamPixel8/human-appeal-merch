@@ -87,6 +87,25 @@ const DETAILS = {
     "Ribbed collar, cuffs and hem",
     "Vintage acid wash — each piece unique",
   ],
+  capScript: [
+    "Structured mid-profile 5-panel",
+    "Embroidered varsity-script wordmark",
+    "Human Appeal side mark + country flag",
+    "Adjustable snapback closure · one size fits most",
+  ],
+  capTrucker: [
+    "Foam front panel, breathable mesh back",
+    "Woven, embroidered country patch",
+    "Adjustable snapback closure · one size fits most",
+    "Two colourways — see gallery",
+  ],
+  capFlag: [
+    "Flat-brim, structured crown",
+    "Embroidered flag inside a gold laurel wreath",
+    "نداء الإنسان (Human Appeal) arched above",
+    "Adjustable snapback closure · one size fits most",
+    "Two colourways — see gallery",
+  ],
 };
 
 const PRODUCTS = [
@@ -181,6 +200,95 @@ const PRODUCTS = [
     story: "The Khartoum Grand Mosque caught from below — minaret reaching past an arched SUDAN — in bold black line art. Where the two Niles meet, this is the skyline that greets them.",
     details: DETAILS.landmark,
   },
+
+  /* ---------------- Hats (3 styles × 4 countries) ---------------- */
+  {
+    handle: "pakistan-hat-1", title: "Pakistan Script Cap", type: "Varsity Snapback",
+    country: "pakistan", colour: "Cream / Green", price: 42, rating: 5.0, reviews: 26,
+    tag: "New", oneSize: true, images: ["pakistan-hat-1.png"],
+    story: "Cream crown, forest-green brim, “Pakistan” embroidered across the front in raised varsity script. The Human Appeal mark sits at one side, the flag at the other.",
+    details: DETAILS.capScript,
+  },
+  {
+    handle: "pakistan-hat-2", title: "Pakistan Patch Trucker", type: "Trucker Cap",
+    country: "pakistan", colour: "Green/White · Black", price: 42, rating: 4.9, reviews: 18,
+    tag: null, oneSize: true, images: ["pakistan-hat-2-v1.png", "pakistan-hat-2-v2.png"],
+    story: "Foam-front trucker with a woven Pakistan patch — green and gold, drawn in the ornate style of a truck-art panel — on a breathable mesh back. In green-and-white or all-black.",
+    details: DETAILS.capTrucker,
+  },
+  {
+    handle: "pakistan-hat-3", title: "Pakistan Flag Snapback", type: "Flat-Brim Snapback",
+    country: "pakistan", colour: "White · Black", price: 42, rating: 4.8, reviews: 14,
+    tag: null, oneSize: true, images: ["pakistan-hat-3-v1.png", "pakistan-hat-3-v2.png"],
+    story: "The Pakistan flag embroidered inside a gold laurel wreath, نداء الإنسان arched above. Flat brim, structured crown, in clean white or black.",
+    details: DETAILS.capFlag,
+  },
+
+  {
+    handle: "lebanon-hat-1", title: "Lebanon Script Cap", type: "Varsity Snapback",
+    country: "lebanon", colour: "Cream / Red", price: 42, rating: 5.0, reviews: 21,
+    tag: null, oneSize: true, images: ["lebanon-hat-1.png"],
+    story: "Cream crown, red brim, “Lebanon” swept across the front in red varsity script — with the cedar flag at the side. Clean, collegiate, unmistakably Beirut.",
+    details: DETAILS.capScript,
+  },
+  {
+    handle: "lebanon-hat-2", title: "Lebanon Patch Trucker", type: "Trucker Cap",
+    country: "lebanon", colour: "White · Black", price: 42, rating: 4.8, reviews: 12,
+    tag: null, oneSize: true, images: ["lebanon-hat-2-v1.png", "lebanon-hat-2-v2.png"],
+    story: "Foam-front trucker carrying a woven Lebanon patch on a breathable mesh back. In white or all-black.",
+    details: DETAILS.capTrucker,
+  },
+  {
+    handle: "lebanon-hat-3", title: "Lebanon Flag Snapback", type: "Flat-Brim Snapback",
+    country: "lebanon", colour: "White · Black", price: 42, rating: 4.9, reviews: 16,
+    tag: null, oneSize: true, images: ["lebanon-hat-3-v1.png", "lebanon-hat-3-v2.png"],
+    story: "The Lebanese flag and its cedar embroidered inside a gold laurel wreath, نداء الإنسان arched above. Flat brim, in white or black.",
+    details: DETAILS.capFlag,
+  },
+
+  {
+    handle: "gaza-hat-1", title: "Palestine Script Cap", type: "Varsity Snapback",
+    country: "palestine", colour: "Black", price: 42, rating: 5.0, reviews: 44,
+    tag: "New", oneSize: true, images: ["gaza-hat-1.png"],
+    story: "All-black crown with “Palestine” in bold white varsity script, the flag stitched at the side. Simple, heavy, worn with intent.",
+    details: DETAILS.capScript,
+  },
+  {
+    handle: "gaza-hat-2", title: "Palestine Patch Trucker", type: "Trucker Cap",
+    country: "palestine", colour: "White · Black", price: 42, rating: 5.0, reviews: 31,
+    tag: null, oneSize: true, images: ["gaza-hat-2-v1.png", "gaza-hat-2-v2.png"],
+    story: "Foam-front trucker with a woven Palestine patch — the wordmark framed in red, green and black with فلسطين beneath — on a breathable mesh back. In white or all-black.",
+    details: DETAILS.capTrucker,
+  },
+  {
+    handle: "gaza-hat-3", title: "Palestine Flag Snapback", type: "Flat-Brim Snapback",
+    country: "palestine", colour: "White · Black", price: 42, rating: 5.0, reviews: 27,
+    tag: null, oneSize: true, images: ["gaza-hat-3-v1.png", "gaza-hat-3-v2.png"],
+    story: "The Palestinian flag embroidered inside a gold laurel wreath, نداء الإنسان arched above. Flat brim, in white or black.",
+    details: DETAILS.capFlag,
+  },
+
+  {
+    handle: "sudan-hat-1", title: "Sudan Script Cap", type: "Varsity Snapback",
+    country: "sudan", colour: "Cream / Black", price: 42, rating: 4.9, reviews: 13,
+    tag: null, oneSize: true, images: ["sudan-hat-1.png"],
+    story: "Cream crown, black brim, “Sudan” in black varsity script with the flag at the side. Warm, understated, built to fade in beautifully.",
+    details: DETAILS.capScript,
+  },
+  {
+    handle: "sudan-hat-2", title: "Sudan Patch Trucker", type: "Trucker Cap",
+    country: "sudan", colour: "White · Black", price: 42, rating: 4.8, reviews: 9,
+    tag: null, oneSize: true, images: ["sudan-hat-2-v1.png", "sudan-hat-2-v2.png"],
+    story: "Foam-front trucker with a woven Sudan patch on a breathable mesh back. In white or all-black.",
+    details: DETAILS.capTrucker,
+  },
+  {
+    handle: "sudan-hat-3", title: "Sudan Flag Snapback", type: "Flat-Brim Snapback",
+    country: "sudan", colour: "White · Black", price: 42, rating: 4.8, reviews: 11,
+    tag: null, oneSize: true, images: ["sudan-hat-3-v1.png", "sudan-hat-3-v2.png"],
+    story: "The Sudanese flag embroidered inside a gold laurel wreath, نداء الإنسان arched above. Flat brim, in white or black.",
+    details: DETAILS.capFlag,
+  },
 ];
 
 const SIZES = ["XS", "S", "M", "L", "XL", "XXL"];
@@ -190,6 +298,15 @@ function getProduct(handle) {
 }
 function productImg(handle, side) {
   return "images/products/" + handle + "-" + side + ".png";
+}
+/* Ordered image list for a product. Explicit `images` (hats/colourways) win;
+   otherwise derive front (+ back) from the handle (shirts). First entry is the
+   card thumbnail + PDP hero; the rest are extra PDP gallery views. */
+function productImages(p) {
+  if (p.images && p.images.length) return p.images.map((f) => "images/products/" + f);
+  const list = [productImg(p.handle, "front")];
+  if (p.hasBack) list.push(productImg(p.handle, "back"));
+  return list;
 }
 function formatPrice(n) {
   return "$" + n.toFixed(2).replace(/\.00$/, "") + (Number.isInteger(n) ? ".00" : "");

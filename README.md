@@ -21,11 +21,6 @@ node .claude/serve.js   # http://localhost:4173
 `donate.html` · `contact.html` · `blog.html` · `blog-post.html` · `gift-card.html`
 `shipping.html` · `privacy.html`
 
-## Wireframe mode
-
-Append `?wireframe=1` to any URL (or use the bottom-left toggle) for a grayscale
-schematic view for stakeholder review. `?wireframe=0` returns to the styled view.
-
 ## Deploy
 
 Static site — deploys to Vercel with zero configuration (root `index.html`).
