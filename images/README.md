@@ -36,11 +36,12 @@ Product detail page gallery — 4 per product, `{handle}-1.jpg` … `{handle}-4.
 - Donate appeal cards: `pakistan-appeal.jpg`, `lebanon-appeal.jpg`, `palestine-appeal.jpg`, `sudan-appeal.jpg`
 
 ## Pages  (`pages/`)
-- `about-hero.jpg`, `about-process.jpg`
+- `about-story.mp4` — About brand film (drop-in video). Optional poster: `about-story.jpg`
+- `about-process.jpg`
 - `collection-hero.jpg`
 - `donate-hero.jpg`
 - `contact.jpg`
-- `gift-card.jpg` (used on both the gift-card page and the shop cross-sell)
+- `gift-card.jpg` (gift-card page)
 
 ## Already in place
 - `hero.jpg` — homepage hero

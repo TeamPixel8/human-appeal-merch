@@ -23,7 +23,21 @@
 
     <section style="padding-bottom:5rem;">
       <div class="container" data-reveal>
-        <div class="ph r-hero"><img src="images/pages/about-hero.jpg" alt="Human Appeal field team and community" loading="lazy" onerror="this.remove()" /><span class="ph__label"><strong>Image</strong>Documentary — Human Appeal field team + community, candid</span></div>
+        <!-- Brand story video. Drop a file at images/pages/about-story.mp4 (poster:
+             images/pages/about-story.jpg) and it plays; until then the labeled
+             video placeholder shows. [SHOPIFY: video section / hosted video block] -->
+        <div class="ph ph--dark r-hero ph-video">
+          <video class="ph-video__el" playsinline muted loop preload="metadata"
+                 poster="images/pages/about-story.jpg"
+                 onloadedmetadata="this.controls=true; this.closest('.ph-video').classList.add('has-video')"
+                 onerror="this.remove()">
+            <source src="images/pages/about-story.mp4" type="video/mp4" />
+          </video>
+          <span class="ph-video__play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><path d="M10 8.5l6 3.5-6 3.5z" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <span class="ph__label"><strong>Brand film — placeholder</strong>Their story · to be shot for the brand<br/>[SHOPIFY: video section]</span>
+        </div>
       </div>
     </section>
 

@@ -31,8 +31,6 @@
           <div class="pdp__info">
             <p class="pdp__country" id="pdp-country"></p>
             <h1 class="pdp__title" id="pdp-title"></h1>
-            <p class="pdp__arabic" lang="ar" id="pdp-arabic"></p>
-            <p class="small muted" id="pdp-arabic-meaning" style="margin-top:.2rem;"></p>
             <div class="pdp__rating" id="pdp-rating"></div>
             <p class="pdp__price" id="pdp-price"></p>
 
@@ -179,8 +177,6 @@
     document.getElementById("pdp-country").textContent = C.name + " Collection";
     document.getElementById("pdp-country").style.color = C.accent;
     document.getElementById("pdp-title").textContent = P.title;
-    document.getElementById("pdp-arabic").textContent = P.arabic;
-    document.getElementById("pdp-arabic-meaning").textContent = P.arabicMeaning;
     document.getElementById("pdp-rating").innerHTML = HA_UI.stars(P.rating, P.reviews);
     document.getElementById("pdp-price").innerHTML = formatPrice(P.price) + ' <span class="small muted" style="letter-spacing:0;">USD · [SHOPIFY: money filter + currency selector]</span>';
     document.getElementById("pdp-story").innerHTML = "<p><em>" + P.story + "</em></p>";
